@@ -4153,8 +4153,12 @@ return lo === hi? String(lo): lo + "-" + hi;
       var cluster0 = (promoClusterOf(m) || []).filter(function (x) { return !x.hidden; });
       if (cluster0.length >= 2) { renderFollowupGroup(app, m, cluster0, fromList); return; }
     }
-    /* グッズの詳細は本体のグッズ詳細構成（renderGoodsMaterial） */
-    if (hasType(m, "グッズ")) { renderGoodsMaterial(app, m); return; }
+    /* グッズの詳細は本体のグッズ詳細構成（renderGoodsMaterial）。
+       ただしグッズお知らせの資料は通常の詳細ページの仕様に
+       する（オーナー指示、2027-01-02）: Type「グッズ」を
+       併せ持っていても、お知らせはグッズ詳細にしない。
+       本体の isGoods 判定と述語を一致させる。 */
+    if (hasType(m, "グッズ") && !hasType(m, "グッズお知らせ")) { renderGoodsMaterial(app, m); return; }
     /* X取り込み行は本体の資料詳細でも最小構成（isXImport
        分岐。総括は例外で通常形式）。静的版にも同じ分岐を置く
        （2027-01-01 parity fix: それまではグッズ詳細にだけ
@@ -8086,6 +8090,219 @@ return lo === hi? String(lo): lo + "-" + hi;
       (img ? imgTag(img, title, "", "glyph") : '<span class="glyph" aria-hidden="true">' + esc(glyphChar(title)) + "</span>") +
       '<span class="band">' + esc(title) + "</span></a>";
   }
+  /* ---------------- MTJJ 長文タブ（本体 MtjjLongformTab の
+     移植、2027-01-02） ----------------
+     本体の MTJJ スタッフ詳細は 参加作品／長文／投稿 の3タブに
+     分かれ、長文タブは「日付だけの左メニュー＋選択した項目の
+     詳細」で構成される。静的版のスタッフ詳細にはタブ自体が
+     無く、長文タブの内容が丸ごと欠けていた（オーナー指摘
+     2027-01-01「githubにスタッフ＞MTJJの詳細ページの構造が
+     反映されていない」）。項目の選定・並びは本体そのまま:
+     日付のある local-changtu-* 投稿、2019-09-15 と 2019-11-06
+     の2枠は「映画後」の発表形式（mtjjTabHtml。2019-09-15 の
+     中身はオーナー指示で 2019-11-06 と同じ映画後）、
+     长图回应「众生之门篇」は参照日 2021-04-25 の枠、
+     学前篇Q&A と《造孽あ集》①・②・③は Q&A セッション表。
+     テキストの分割は本体 parseZaonieQaText と同じ規則で、
+     書き出しデータの全文テキストから行う（サーバー導出は
+     追加しない）。 */
+  function parseZaonieQaText(text) {
+    var empty = { heading: null, asker: null, question: null, answerer: null, answer: null };
+    if (!text) return empty;
+    var hm = /^【([^】]{1,80})】/m.exec(text);
+    var heading = hm ? hm[1] : null;
+    var qm = /Q（([^）]*)）：/.exec(text);
+    if (!qm) return { heading: heading, asker: null, question: null, answerer: null, answer: null };
+    var asker = (qm[1] || "").trim() || null;
+    var rest = text.slice(qm.index + qm[0].length);
+    var am = /\nA（([^）]*)）：/.exec(rest);
+    if (!am) return { heading: heading, asker: asker, question: rest.trim() || null, answerer: null, answer: null };
+    return {
+      heading: heading,
+      asker: asker,
+      question: rest.slice(0, am.index).trim() || null,
+      answerer: (am[1] || "").trim() || null,
+      answer: rest.slice(am.index + am[0].length).trim() || null
+    };
+  }
+  function mtjjQaRowFromTexts(key, textNote, translation) {
+    var orig = parseZaonieQaText(textNote);
+    var tran = parseZaonieQaText(translation);
+    var heading = orig.heading != null ? orig.heading
+      : (tran.heading != null ? tran.heading.replace(/\s*の翻訳$/, "") : null);
+    var num = heading ? /Q&A\s*(\d+)/.exec(heading) : null;
+    return {
+      key: key,
+      no: num ? num[1] : (heading === "コメント欄のQ&A" ? "コメント欄" : (heading || "")),
+      qJp: tran.question,
+      aJp: tran.answer,
+      qOrig: orig.question,
+      aOrig: orig.answer,
+      asker: orig.asker != null ? orig.asker : tran.asker,
+      answerer: orig.answerer != null ? orig.answerer : tran.answerer
+    };
+  }
+  function splitNumberedQa(text, marker) {
+    var out = {};
+    if (!text) return out;
+    var parts = String(text).split(marker);
+    for (var i = 1; i < parts.length; i += 2) {
+      var n = Number(parts[i]);
+      if (isFinite(n)) out[n] = (parts[i + 1] || "").trim();
+    }
+    return out;
+  }
+  /* 本体の MtjjQaTable と同じ: No／Q（日本語）／A（日本語）の
+     3列で、行クリックで原文（Q・A の中国語）をその下に開く */
+  function mtjjQaTableHtml(rows) {
+    if (!rows.length) return '<p class="lf-empty">Q&Aはまだ登録されていません。</p>';
+    var h = '<div class="lf-qa-wrap"><table class="lf-qa"><thead><tr>' +
+      '<th class="lf-qa-no">No</th><th class="lf-qa-q">Q</th><th>A</th></tr></thead><tbody>';
+    rows.forEach(function (r) {
+      h += '<tr class="lf-qa-row" data-lf-qa="' + esc(r.key) + '" aria-expanded="false" title="クリックで原文を表示">' +
+        '<td class="lf-qa-no">' + esc(r.no) + "</td>" +
+        "<td>" + (r.qJp ? esc(r.qJp) : "—") + "</td>" +
+        "<td>" + (r.aJp ? esc(r.aJp) : "—") + "</td></tr>";
+      h += '<tr class="lf-qa-orig" data-lf-qa-orig="' + esc(r.key) + '" hidden><td colspan="3">' +
+        '<p class="lf-label">原文</p>' +
+        (r.qOrig ? '<p class="lf-qa-text"><span class="lf-qa-who">Q' + (r.asker ? "（" + esc(r.asker) + "）" : "") + "：</span>" + esc(r.qOrig) + "</p>" : "") +
+        (r.aOrig ? '<p class="lf-qa-text"><span class="lf-qa-who">A' + (r.answerer ? "（" + esc(r.answerer) + "）" : "") + "：</span>" + esc(r.aOrig) + "</p>" : "") +
+        (!r.qOrig && !r.aOrig ? '<p class="lf-qa-text" style="color:var(--dim)">原文は登録されていません。</p>' : "") +
+        "</td></tr>";
+    });
+    return h + "</tbody></table></div>";
+  }
+  function mtjjQaSessionHtml(title, postedAt, rows) {
+    return '<section aria-label="' + esc(title) + '"><h3 class="lf-sec-title">' + esc(title) +
+      (postedAt ? '<span class="lf-sec-meta">' + esc(fmtDateJp(postedAt)) + "</span>" : "") +
+      '<span class="lf-sec-meta">' + rows.length + "件</span></h3>" +
+      mtjjQaTableHtml(rows) + "</section>";
+  }
+  function mtjjZaonieHtml(entry) {
+    var pm = /^local-mtjj-qa-zaonie\d+-/.exec(entry.anchor.id);
+    var prefix = pm ? pm[0] : entry.anchor.id;
+    var items = materials.filter(function (m) { return m.id.indexOf(prefix) === 0; });
+    var orderOf = function (m) {
+      var mm = /-(\d+)$/.exec(m.id);
+      if (mm) return Number(mm[1]);
+      if (/-c\d+$/.test(m.id)) return 9000;
+      return 9999;
+    };
+    items.sort(function (a, b) { return orderOf(a) - orderOf(b); });
+    var rows = items.map(function (m) { return mtjjQaRowFromTexts(m.id, m.textNote, m.translation); });
+    return mtjjQaSessionHtml(cleanXTitle(entry.anchor.title), entry.anchor.postedAt, rows);
+  }
+  function mtjjXueqianHtml(record) {
+    var origBlocks = splitNumberedQa(record.textNote, /【Q&A (\d+)】/);
+    var tranBlocks = splitNumberedQa(record.translation, /【Q&A (\d+) の翻訳】/);
+    var seen = {}, nums = [];
+    Object.keys(origBlocks).concat(Object.keys(tranBlocks)).forEach(function (k) {
+      if (!seen[k]) { seen[k] = 1; nums.push(Number(k)); }
+    });
+    nums.sort(function (a, b) { return a - b; });
+    var rows = nums.map(function (n) {
+      return mtjjQaRowFromTexts(
+        "xueqian-" + n,
+        origBlocks[n] != null ? "【Q&A " + n + "】\n" + origBlocks[n] : null,
+        tranBlocks[n] != null ? "【Q&A " + n + " の翻訳】\n" + tranBlocks[n] : null
+      );
+    });
+    return mtjjQaSessionHtml(cleanXTitle(record.title), record.postedAt, rows);
+  }
+  /* 本体の MtjjLongformMaterialDetail と同じ: タイトル＋日付、
+     長文の画像を全体表示し、原文／翻訳を白枠ボックスで対に
+     置く（資料詳細の BilingualTextBoxes と同じ体裁） */
+  function bilingualBoxesHtml(original, translation) {
+    if (!original && !translation) return "";
+    var h = '<div class="tp-boxes' + (original && translation ? " two" : "") + '" style="margin-top:20px">';
+    if (original) h += '<div class="white-box tp-box"><h3 class="lf-label">原文</h3>' + materialTextHtml(original) + "</div>";
+    if (translation) h += '<div class="white-box tp-box"><h3 class="lf-label">翻訳</h3>' + materialTextHtml(translation) + "</div>";
+    return h + "</div>";
+  }
+  function mtjjLongformMaterialHtml(m) {
+    var title = cleanXTitle(m.title);
+    var h = '<section aria-label="' + esc(title) + '"><h3 class="lf-sec-title">' + esc(title) +
+      (m.postedAt ? '<span class="lf-sec-meta">' + esc(fmtDateJp(m.postedAt)) + "</span>" : "") + "</h3>";
+    var imgs = [];
+    var first = gatedImageUrl(m);
+    if (first) imgs.push(first);
+    (m.extraImages || []).forEach(function (src) { imgs.push(src); });
+    imgs.forEach(function (src) {
+      h += '<img class="lf-img" src="' + esc(src) + '" alt="' + esc(title) + '" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">';
+    });
+    h += bilingualBoxesHtml(m.textNote, m.translation);
+    return h + "</section>";
+  }
+  function mtjjLongformEntries(posts) {
+    var byIdL = {};
+    posts.forEach(function (m) { byIdL[m.id] = m; });
+    var entries = [];
+    posts.forEach(function (m) {
+      if (/^local-changtu-\d{4}-\d{2}-\d{2}$/.test(m.id) && m.postedAt)
+        entries.push({ key: m.id, date: m.postedAt, kind: "material", m: m });
+    });
+    entries.push({ key: "changtu-2019-09-15", date: "2019-09-15", kind: "eigago" });
+    entries.push({ key: "eigago-2019-11-06", date: "2019-11-06", kind: "eigago" });
+    var zhongsheng = byIdL["local-changtu-zhong-sheng-zhi-men-pian"];
+    if (zhongsheng) entries.push({ key: zhongsheng.id, date: "2021-04-25", kind: "material", m: zhongsheng });
+    var xueqian = byIdL["local-mtjj-qa-xueqian-2026"];
+    if (xueqian && xueqian.postedAt)
+      entries.push({ key: xueqian.id, date: xueqian.postedAt, kind: "xueqian", m: xueqian });
+    [1, 2, 3].forEach(function (n) {
+      var anchor = null;
+      posts.forEach(function (m) {
+        if (!anchor && m.id.indexOf("local-mtjj-qa-zaonie" + n + "-") === 0) anchor = m;
+      });
+      if (anchor && anchor.postedAt)
+        entries.push({ key: "zaonie-" + n, date: anchor.postedAt, kind: "zaonie", anchor: anchor });
+    });
+    entries.sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; });
+    return entries;
+  }
+  function mtjjLongformHtml(posts, state) {
+    var entries = mtjjLongformEntries(posts);
+    var active = null;
+    entries.forEach(function (e) { if (e.key === state.key) active = e; });
+    if (!active) active = entries[0] || null;
+    var h = sectionTitle("長文");
+    h += '<div class="lf-wrap"><nav class="lf-menu" aria-label="長文の日付">' +
+      entries.map(function (e) {
+        var on = !!active && e.key === active.key;
+        return '<button type="button" class="lf-date' + (on ? " on" : "") + '" data-lf-date="' + esc(e.key) +
+          '" aria-pressed="' + (on ? "true" : "false") + '">' + esc(fmtDateJp(e.date)) + "</button>";
+      }).join("") + '</nav><div class="lf-detail">';
+    if (active) {
+      if (active.kind === "material") h += mtjjLongformMaterialHtml(active.m);
+      else if (active.kind === "eigago") h += mtjjTabHtml(state.eigago);
+      else if (active.kind === "xueqian") h += mtjjXueqianHtml(active.m);
+      else if (active.kind === "zaonie") h += mtjjZaonieHtml(active);
+    }
+    return h + "</div></div>";
+  }
+  function bindMtjjLongform(root, state, redraw) {
+    root.querySelectorAll("[data-lf-date]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        state.key = btn.getAttribute("data-lf-date");
+        redraw();
+      });
+    });
+    root.querySelectorAll("[data-mtjj]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        state.eigago = btn.getAttribute("data-mtjj");
+        redraw();
+      });
+    });
+    root.querySelectorAll("[data-lf-qa]").forEach(function (row) {
+      row.addEventListener("click", function () {
+        var orig = root.querySelector('[data-lf-qa-orig="' + row.getAttribute("data-lf-qa") + '"]');
+        if (!orig) return;
+        var open = row.getAttribute("aria-expanded") === "true";
+        row.setAttribute("aria-expanded", String(!open));
+        orig.hidden = open;
+      });
+    });
+  }
+
   function renderStaffDetail(app, id) {
     var s = staffById[id];
     if (!s) {
@@ -8113,9 +8330,10 @@ return lo === hi? String(lo): lo + "-" + hi;
     if (s.intro) html += '<div class="intro-box">' + esc(s.intro) + "</div>";
     var isBeidouOrg = s.name === "北斗企鹅工作室";
     // 参加作品（年別マトリックス）
+    var worksHtml = "";
     var works = staffCreditWorks(s);
     if (works.length) {
-      html += sectionTitle("参加作品", works.length + "件");
+      worksHtml += sectionTitle("参加作品", works.length + "件");
       var byYear = {}, yearOrder = [];
       works.forEach(function (w) {
         var y = w.year || 0;
@@ -8125,7 +8343,7 @@ return lo === hi? String(lo): lo + "-" + hi;
       var kindLabel = function (w) {
         return w.work === "tv" ? "TVアニメ版" : w.work === "lanxi" ? "藍渓鎮" : "公式コンテンツ";
       };
-      html += '<div class="credit-matrix"><table><tbody>' + yearOrder.map(function (y) {
+      worksHtml += '<div class="credit-matrix"><table><tbody>' + yearOrder.map(function (y) {
         var items = byYear[y];
         return '<tr><th scope="row">' + (y > 0 ? y + "年" : "年不明") +
           '<span class="cm-count">' + items.length + "件</span></th>" +
@@ -8141,14 +8359,15 @@ return lo === hi? String(lo): lo + "-" + hi;
           }).join("") + "</div></td></tr>";
       }).join("") + "</tbody></table></div>";
     }
-    if (isBeidouOrg) html += beidouSectionHtml();
+    var beidouHtml = isBeidouOrg ? beidouSectionHtml() : "";
     // #罗小黑战记的作者们# の紹介投稿（日付→100×100画像の
     // み。枠外の下にテキストは出さない。本体の
     // AuthorsPostList。オーナー指示 2026-12-30）
     var authorsPosts = staffAuthorsPosts(s);
+    var authorsHtml = "";
     if (authorsPosts.length) {
-      html += sectionTitle("#罗小黑战记的作者们#", authorsPosts.length + "件");
-      html += authorsListHtml(authorsPosts);
+      authorsHtml += sectionTitle("#罗小黑战记的作者们#", authorsPosts.length + "件");
+      authorsHtml += authorsListHtml(authorsPosts);
     }
     // 情報 (オーナー指示、2026-12-31): MTJJ のページでは
     // 「鹿野那声」（劇場版2で鹿野の哈气を木头が当てた記録）を
@@ -8157,13 +8376,14 @@ return lo === hi? String(lo): lo + "-" + hi;
     // プールには混ぜない。
     var isMtjjStaff = s.name === "MTJJ" || s.name === "MTJJ木头" ||
       (s.alias || "").split("/").indexOf("MTJJ木头") >= 0;
+    var infoHtml = "";
     if (isMtjjStaff) {
       var kanoInfoItems = materials.filter(function (m) {
         return m.id === "27bd5589-0035-8051-9c9c-cee380ac22f7";
       });
       if (kanoInfoItems.length) {
-        html += sectionTitle("情報", kanoInfoItems.length + "件");
-        html += materialListTable(kanoInfoItems);
+        infoHtml += sectionTitle("情報", kanoInfoItems.length + "件");
+        infoHtml += materialListTable(kanoInfoItems);
       }
     }
     // 自分の投稿: FanArt を抜き出して先に、残りは年別に
@@ -8172,12 +8392,14 @@ return lo === hi? String(lo): lo + "-" + hi;
     var fanartIds = {};
     fanart.forEach(function (m) { fanartIds[m.id] = true; });
     var restPosts = ownPosts.filter(function (m) { return !fanartIds[m.id]; });
+    var fanartHtml = "";
     if (fanart.length) {
-      html += sectionTitle("FanArt", fanart.length + "件");
-      html += '<div class="tile-grid">' + fanart.map(staffTile).join("") + "</div>";
+      fanartHtml += sectionTitle("FanArt", fanart.length + "件");
+      fanartHtml += '<div class="tile-grid">' + fanart.map(staffTile).join("") + "</div>";
     }
+    var postsHtml = "";
     if (!isBeidouOrg && restPosts.length > 0) {
-      html += sectionTitle("投稿", restPosts.length + "件");
+      postsHtml += sectionTitle("投稿", restPosts.length + "件");
     }
     // 投稿が無い場合のプレースホルダ文は出さない（オーナー
     // 指示 2026-12-30。本体 StaffDetailView と同じ）。
@@ -8191,11 +8413,54 @@ return lo === hi? String(lo): lo + "-" + hi;
     years2.sort(function (a, b) { return b - a; });
     years2.forEach(function (y) {
       var items = byYear2[y];
-      html += '<section class="year-sec" aria-label="' + (y > 0 ? y + "年の投稿" : "年不明の投稿") + '">' +
+      postsHtml += '<section class="year-sec" aria-label="' + (y > 0 ? y + "年の投稿" : "年不明の投稿") + '">' +
         '<h3 class="year-head">' + (y > 0 ? y + "年" : "年不明") +
         '<span class="yh-count">' + items.length + "件</span></h3>" +
         '<div class="tile-grid">' + items.map(staffTile).join("") + "</div></section>";
     });
+    if (isMtjjStaff) {
+      /* MTJJ だけは本体と同じ3タブ構成（オーナー指示、
+         2026-12-28）: 参加作品（マトリクス＋作者们）／長文
+         （日付メニュー＋詳細）／投稿（情報・FanArt・年別）。
+         初期表示は参加作品。他のスタッフは従来どおり
+         1ページに全セクションを並べる（2027-01-02 parity
+         fix: それまで静的版は MTJJ も縦積みで、長文タブの
+         内容が丸ごと欠けていた）。 */
+      var tabBodies = {
+        works: worksHtml + authorsHtml,
+        posts: infoHtml + fanartHtml + postsHtml
+      };
+      html += '<div class="mtjj-tabs" role="tablist" aria-label="MTJJページ切り替え">' +
+        [["works", "参加作品"], ["longform", "長文"], ["posts", "投稿"]].map(function (t, i) {
+          return '<button type="button" role="tab" data-stafftab="' + t[0] + '" aria-selected="' + (i === 0 ? "true" : "false") + '">' + t[1] + "</button>";
+        }).join("") + '</div><div id="staff-tab-body">' + tabBodies.works + "</div>";
+      app.innerHTML = html;
+      fixImages(app);
+      var bodyEl = app.querySelector("#staff-tab-body");
+      var lfState = { key: null, eigago: null };
+      var drawLongform = function () {
+        if (!bodyEl) return;
+        bodyEl.innerHTML = mtjjLongformHtml(ownPosts, lfState);
+        fixImages(bodyEl);
+        bindMtjjLongform(bodyEl, lfState, drawLongform);
+      };
+      app.querySelectorAll("[data-stafftab]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          app.querySelectorAll("[data-stafftab]").forEach(function (b) {
+            b.setAttribute("aria-selected", String(b === btn));
+          });
+          if (!bodyEl) return;
+          var key = btn.getAttribute("data-stafftab");
+          if (key === "longform") drawLongform();
+          else {
+            bodyEl.innerHTML = tabBodies[key] || "";
+            fixImages(bodyEl);
+          }
+        });
+      });
+      return;
+    }
+    html += worksHtml + beidouHtml + authorsHtml + fanartHtml + postsHtml;
     app.innerHTML = html;
     fixImages(app);
   }
