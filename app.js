@@ -150,9 +150,25 @@
         })
         .then(function (text) {
           el.innerHTML = text;
+          /* data-svg-wide の枠（身長グラフ）: 本体の身長
+             グラフと同じく、表示している枠の幅に合わせて
+             グラフを広げる。SVG の自然幅を最小幅として枠の
+             幅いっぱいに引き伸ばし（viewBox があるため縦横比
+             は保たれる）、枠が自然幅より狭い場合は枠側の
+             overflow-x で横スクロールさせる。 */
+          if (el.getAttribute("data-svg-wide")) {
+            var svg = el.querySelector("svg");
+            if (svg) {
+              var natural = parseFloat(svg.getAttribute("width") || "");
+              svg.style.display = "block";
+              svg.style.width = "100%";
+              svg.style.height = "auto";
+              if (natural > 0) svg.style.minWidth = natural + "px";
+            }
+          }
         })
         .catch(function () {
-          el.innerHTML = '<img src="' + esc(path) + '" alt="" style="display:block;max-width:none">';
+          el.innerHTML = '<img src="' + esc(path) + '" alt="" style="display:block;max-width:none' + (el.getAttribute("data-svg-wide") ? ";width:100%;height:auto" : "") + '">';
         });
     });
   }
@@ -1551,19 +1567,21 @@
     if (!items.length) {
       html += '<p class="empty-note">身長差がわかる絵はまだ登録されていません。</p>';
     } else {
-      /* ギャラリー表示（本体と同じ、オーナー指示 2027-01-01）:
-         幅70pxのタイルを横に並べ、タイトル・投稿者・日付・
-         登場キャラはタイル下の小さいキャプションにする。
-         100pxサムネイル＋横テキストのリストに戻さないこと。 */
-      html += '<div style="display:flex;flex-wrap:wrap;gap:12px">' + items.map(function (m) {
+      /* CType タイル・画像のみ（本体 HeightChartView と同じ、
+         オーナー指示 2027-01-01）: 各絵は CType の正方形
+         （57px）タイルで出し、画像の外にはテキストを一切
+         出さない（タイトル・投稿者・日付・登場キャラの
+         キャプションは付けない）。タイトルはリンクの
+         aria-label / title と画像の alt にだけ残す。クリックで
+         その資料のページを開く。70pxタイル＋下部キャプション
+         のギャラリー表示（2027-01-01の旧移植）には戻さない
+         こと（2027-01-02: 本体の CType 化が静的版に未移植
+         だったのを一致させた）。 */
+      html += '<div style="display:flex;flex-wrap:wrap;gap:8px">' + items.map(function (m) {
         var href = "#/material/" + encodeURIComponent(m.id);
-        return '<figure style="width:70px;margin:0">' +
-          '<a href="' + href + '" style="display:block"><img src="' + esc(m.imageUrl) + '" alt="' + esc(cleanXTitle(m.title)) + '" style="width:70px;height:70px;object-fit:contain;border-radius:6px;background:var(--surface-alt)" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></a>' +
-          '<figcaption style="margin-top:4px"><a href="' + href + '" style="font-size:11px;font-weight:500;line-height:1.35;color:inherit">' + esc(cleanXTitle(m.title)) + "</a>" +
-          (m.author ? '<p style="margin:0;font-size:11px;line-height:1.35;color:var(--dim)">' + esc(m.author) + "</p>" : "") +
-          (m.postedAt ? '<p style="margin:0;font-size:11px;line-height:1.35;color:var(--dim)">' + esc(fmtDate(m.postedAt)) + "</p>" : "") +
-          (m.charaNames && m.charaNames.length ? '<p style="margin:0;font-size:11px;line-height:1.35;color:var(--dim)">' + esc(m.charaNames.join("、")) + "</p>" : "") +
-          "</figcaption></figure>";
+        var title = cleanXTitle(m.title);
+        return '<a href="' + href + '" aria-label="資料「' + esc(title) + '」を開く" title="' + esc(title) + '" style="position:relative;display:block;width:57px;height:57px;overflow:hidden;border-radius:6px;border:1px solid var(--border)">' +
+          '<img src="' + esc(m.imageUrl) + '" alt="' + esc(title) + '" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></a>';
       }).join("") + "</div>";
     }
     html += "</section>";
@@ -1577,7 +1595,13 @@
     html += '<section aria-label="身長が登録されているキャラクター" style="margin-top:28px"><p class="count-note">身長が登録されているキャラクター ' + people + "人" +
       (formBars > 0 ? "（形態の身長 " + formBars + "件を含む）" : "") + "</p>";
     if (D.heightChartImage) {
-      html += '<div data-svg="' + esc(D.heightChartImage) + '" role="img" aria-label="キャラクター身長グラフ" style="overflow-x:auto;padding-bottom:8px"></div>';
+      /* data-svg-wide: 本体の身長グラフと同じく、表示して
+         いる枠の幅に合わせてグラフを広げる（オーナー指示、
+         2027-01-01の本体追随。2027-01-02に静的版へ移植）。
+         自然幅（バー本数×19px＋余白）が最小幅で、枠がそれ
+         より狭い画面では枠内を横スクロールさせる。実際の
+         引き伸ばしは fillSvgSlots が行う。 */
+      html += '<div data-svg="' + esc(D.heightChartImage) + '" data-svg-wide="1" role="img" aria-label="キャラクター身長グラフ" style="overflow-x:auto;padding-bottom:8px"></div>';
     } else {
       html += '<p class="empty-note">身長グラフの画像はまだ書き出されていません。</p>';
     }
