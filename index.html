@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LXHDB — 羅小黒データベース（公開版）</title>
+<meta name="description" content="『羅小黒戦記』『藍渓鎮』の非公式ファンデータベース LXHDB の公開版（閲覧専用）。キャラクター・資料・グッズ・スタッフなどを検索できます。">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="sky" aria-hidden="true"></div>
+<!-- ヘッダー: 本体と同じく高さ約70pxの帯にヘッダー画像を敷き、
+     左上にロゴ、帯の上に検索（フリー検索＋タグ検索・作品別・
+     キャラ検索のポップアップ）を重ねる。ロゴは本体の決定済み
+     SiteLogo（App.tsx、第11ラウンド2番・枠色 #bcc3ca・DB
+     シリンダーは不透明）と同一形状のインライン SVG。文字だけの
+     「LXHDB」表記に戻さないこと（2027-01-01 に本体へ一致、
+     書き出し仕様「static」「github-parity」）。シリンダー上の
+     黑咻は書き出しでコピーされる assets/heixiu-front.png。 -->
+<header class="site-header">
+  <div class="header-band">
+    <img class="header-img" src="assets/notion-header.png" alt="" onerror="this.style.display='none'">
+    <div class="header-overlay">
+      <a class="logo" href="#/" aria-label="LXHDB トップへ"><svg viewBox="2 12 212 90" role="img" aria-label="LXHDBロゴ"><defs><linearGradient id="site-logo-grad" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#8ed928"/><stop offset="100%" stop-color="#256b06"/></linearGradient><linearGradient id="site-logo-metal" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#f7fafc"/><stop offset="38%" stop-color="#d7e1e8"/><stop offset="72%" stop-color="#9db2bf"/><stop offset="100%" stop-color="#e6edf1"/></linearGradient></defs><text x="10" y="92" textLength="156" lengthAdjust="spacingAndGlyphs" fill="#bcc3ca" stroke="#bcc3ca" stroke-width="9.6" stroke-linejoin="round" style="font-family:'Noto Sans CJK JP','Noto Sans CJK SC','Noto Sans JP','Noto Sans SC',sans-serif;font-size:98px;font-weight:900;letter-spacing:-12px">LXH</text><text x="10" y="92" textLength="156" lengthAdjust="spacingAndGlyphs" fill="#ffffff" stroke="#ffffff" stroke-width="4.4" stroke-linejoin="round" style="font-family:'Noto Sans CJK JP','Noto Sans CJK SC','Noto Sans JP','Noto Sans SC',sans-serif;font-size:98px;font-weight:900;letter-spacing:-12px">LXH</text><text x="10" y="92" textLength="156" lengthAdjust="spacingAndGlyphs" fill="url(#site-logo-grad)" style="font-family:'Noto Sans CJK JP','Noto Sans CJK SC','Noto Sans JP','Noto Sans SC',sans-serif;font-size:98px;font-weight:900;letter-spacing:-12px">LXH</text><g><path d="M 178.8 42 L 178.8 71 A 15.5 5 0 0 0 209.8 71 L 209.8 42" fill="url(#site-logo-metal)" stroke="#7e939f" stroke-width="1.3"/><path d="M 178.8 52.44 A 15.5 5 0 0 0 209.8 52.44" fill="none" stroke="#7e939f" stroke-width="1.1"/><path d="M 178.8 61.72 A 15.5 5 0 0 0 209.8 61.72" fill="none" stroke="#7e939f" stroke-width="1.1"/><ellipse cx="194.3" cy="42" rx="15.5" ry="5" fill="url(#site-logo-metal)" stroke="#7e939f" stroke-width="1.3"/></g><text x="194.3" y="58.5" text-anchor="middle" dominant-baseline="central" fill="#ffffff" stroke="#2e4a59" stroke-width="2" paint-order="stroke" stroke-linejoin="round" style="font-family:'Noto Sans CJK JP','Noto Sans CJK SC','Noto Sans JP','Noto Sans SC',sans-serif;font-size:13px;font-weight:800">DB</text><text x="194.3" y="85" text-anchor="middle" textLength="31" lengthAdjust="spacingAndGlyphs" fill="#868e96" style="font-family:'Noto Sans CJK JP','Noto Sans CJK SC','Noto Sans JP','Noto Sans SC',sans-serif;font-size:8px">DATABASE</text><image href="assets/heixiu-front.png" x="186.55" y="30.5" width="15.5" height="15.5" preserveAspectRatio="xMidYMid meet"/></svg></a>
+      <div class="header-search">
+        <form id="search-form" class="search-form" role="search">
+          <label class="sr-only" for="search-input">フリー検索：キャラクター・資料を検索</label>
+          <input id="search-input" type="search" name="q" placeholder="フリー検索" aria-label="フリー検索：名前・声優・タイトル・ISBNなどで検索" autocomplete="off">
+        </form>
+        <div class="search-tabs" role="tablist" aria-label="検索の絞り込み">
+          <button type="button" class="search-tab" data-search-tab="tags" aria-expanded="false">タグ検索</button>
+          <button type="button" class="search-tab" data-search-tab="works" aria-expanded="false">作品別</button>
+          <button type="button" class="search-tab" data-search-tab="charas" aria-expanded="false" aria-label="キャラクター別検索">キャラ検索</button>
+        </div>
+        <div id="search-popup" class="search-popup" hidden></div>
+      </div>
+    </div>
+  </div>
+</header>
+<main id="app" class="app-main">
+  <p class="loading">読み込み中…</p>
+</main>
+<p id="exported-at" class="exported-at"></p>
+<!-- フッター: 本体と同じく画面下に固定したアイコンバー
+     （ポータルタイルと同じ行き先）＋免責2行。 -->
+<footer class="site-footer">
+  <!-- フッターアイコンは本体と同じ Lucide アイコン（viewBox 24・
+       stroke-width 1.6・20px）。パスデータは本体が使う lucide-react
+       の各アイコンの node そのもの。 -->
+  <nav class="footer-nav" aria-label="フッターナビゲーション">
+    <a href="#/" aria-label="トップ" title="トップ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></a>
+    <a href="#/characters" aria-label="キャラクター" title="キャラクター"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5c.67 0 1.35.09 2 .26 1.78-2 5.03-2.84 6.42-2.26 1.4.58-.42 7-.42 7 .57 1.07 1 2.24 1 3.44C21 17.9 16.97 21 12 21s-9-3-9-7.56c0-1.25.5-2.4 1-3.44 0 0-1.89-6.42-.5-7s4.72.23 6.5 2.23A9 9 0 0 1 12 5"/><path d="M8 14v.5"/><path d="M16 14v.5"/><path d="M11.25 16.25h1.5L12 17z"/></svg></a>
+    <a href="#/world" aria-label="世界観" title="世界観"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg></a>
+    <a href="#/history" aria-label="TimeLine" title="TimeLine"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg></a>
+    <a href="#/battles" aria-label="Battle" title="Battle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13 19 6-6"/><path d="M14.5 17.5 3.586 6.586A2 2 0 0 1 3 5.172V3h2.172a2 2 0 0 1 1.414.586L17.5 14.5"/><path d="m14.828 6.172 2.586-2.586A2 2 0 0 1 18.828 3H21v2.172a2 2 0 0 1-.586 1.414l-2.586 2.586"/><path d="m16 16 4 4"/><path d="m19 21 2-2"/><path d="m5 14 4 4"/><path d="m5 21-2-2"/><path d="M7.5 16.5 4 20"/></svg></a>
+    <a href="#/materials" aria-label="公式コンテンツ" title="公式コンテンツ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.296 3.464 3.02 3.956"/><path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3z"/><path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="m6.18 5.276 3.1 3.899"/></svg></a>
+    <a href="#/accounts" aria-label="公式アカウント" title="公式アカウント"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76"/><path d="m16 9-5.5 5.5L8 12"/></svg></a>
+    <a href="#/staff" aria-label="スタッフ" title="スタッフ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></svg></a>
+    <a href="#/links" aria-label="URL" title="URL"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 17H7A5 5 0 0 1 7 7h2"/><path d="M15 7h2a5 5 0 1 1 0 10h-2"/><line x1="8" x2="16" y1="12" y2="12"/></svg></a>
+    <a href="#/goods" aria-label="グッズ" title="グッズ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 10a4 4 0 0 1-8 0"/><path d="M3.103 6.034h17.794"/><path d="M3.4 5.467a2 2 0 0 0-.4 1.2V20a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6.667a2 2 0 0 0-.4-1.2l-2-2.667A2 2 0 0 0 17 2H7a2 2 0 0 0-1.6.8z"/></svg></a>
+    <a href="#/events" aria-label="Event" title="Event"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v3"/><path d="M16 2v3"/><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M8 13h.01"/><path d="M12 13h.01"/><path d="M16 13h.01"/><path d="M8 17h.01"/><path d="M12 17h.01"/><path d="M16 17h.01"/></svg></a>
+    <!-- Game/Books は本体の GameBooksIcon（コントローラー＋開いた
+         本の合体グリフ、オーナー指示 2026-12-29）: 単独の Gamepad2
+         に戻さないこと（書き出し仕様「static」「github-parity-method」）。 -->
+    <a href="#/game" aria-label="Game/Books" title="Game/Books"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="translate(0.2 0.2) scale(0.58)" stroke-width="2.76"><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z"/><path d="M6 12h4"/><path d="M8 10v4"/><path d="M15 13h.01"/><path d="M18 11h.01"/></g><g transform="translate(11 11) scale(0.55)" stroke-width="2.91"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3-3 3 3 0 0 0-3 3z"/></g></svg></a>
+    <a href="#/chinese" aria-label="羅小黒で学ぶ中国語" title="羅小黒で学ぶ中国語"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg></a>
+  </nav>
+  <p>画像は公式アカウント等の投稿からの引用です。</p>
+  <p>免責：本サイトは非公式のファンデータベースです。『羅小黒戦記』『藍渓鎮』および掲載画像・情報の著作権は、各権利者および公式に帰属します。</p>
+</footer>
+<script src="data.js"></script>
+<script>
+  // 資料データは data-m0.js, data-m1.js, … に分割されている（件数は data.js 内）。
+  for (var i = 0; i < (window.LXHDB_DATA && window.LXHDB_DATA.materialsParts || 0); i++) {
+    document.write('<script src="data-m' + i + '.js"><\/script>');
+  }
+</script>
+<script src="app.js"></script>
+</body>
+</html>
