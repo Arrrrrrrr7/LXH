@@ -65,8 +65,11 @@
          に戻さないこと（書き出し仕様「static」「github-parity-method」）。 -->
     <a href="#/game" aria-label="Game/Books" title="Game/Books"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="translate(0.2 0.2) scale(0.58)" stroke-width="2.76"><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z"/><path d="M6 12h4"/><path d="M8 10v4"/><path d="M15 13h.01"/><path d="M18 11h.01"/></g><g transform="translate(11 11) scale(0.55)" stroke-width="2.91"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3-3 3 3 0 0 0-3 3z"/></g></svg></a>
     <a href="#/chinese" aria-label="羅小黒で学ぶ中国語" title="羅小黒で学ぶ中国語"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg></a>
+    <!-- 言語切り替え（オーナー依頼、2027-01-02）: 本体と同じく
+         フッターに置く。選択肢は app.js の UI_LANGS から生成。 -->
+    <label class="lang-switch"><span id="lang-switch-label">言語</span><select id="lang-select" aria-label="Language / 言語"></select></label>
   </nav>
-  <p>画像は公式アカウント等の投稿からの引用です。</p>
+  <p id="footer-note-1">画像は公式アカウント等の投稿からの引用です。</p>
   <p>免責：本サイトは非公式のファンデータベースです。『羅小黒戦記』『藍渓鎮』および掲載画像・情報の著作権は、各権利者および公式に帰属します。</p>
 </footer>
 <script src="data.js"></script>

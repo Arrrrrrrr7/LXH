@@ -365,6 +365,18 @@ h3.group-title { font-size: 18px; font-weight: 600; margin: 20px 0 8px; }
 .profile-card .value { font-size: 15px; margin-top: 1px; white-space: pre-wrap; word-break: break-word; }
 .intro-box { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 16px; margin-top: 14px; font-size: 14px; line-height: 1.75; white-space: pre-wrap; }
 .detail-img { width: 100%; max-height: 70vh; object-fit: contain; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
+[data-zoom] { cursor: zoom-in; }
+/* 複数画像の横並びストリップ（本体の画像仕様と同じ。
+   オーナー仕様、2027-01-02） */
+.img-strip { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 12px; margin-top: 12px; }
+.img-fig { width: calc((100% - 24px) / 3); margin: 0; flex-shrink: 0; }
+.img-thumb { width: 100%; height: 160px; object-fit: cover; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); display: block; }
+/* 拡大表示オーバーレイ（本体の ImageLightbox と同じ） */
+.lb-overlay { position: fixed; inset: 0; z-index: 60; background: rgba(0, 0, 0, 0.6); display: flex; align-items: center; justify-content: center; padding: 16px; }
+.lb-box { max-height: 88vh; width: 100%; max-width: 768px; overflow-y: auto; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35); }
+.lb-head { display: flex; justify-content: flex-end; margin-bottom: 8px; }
+.lb-close { border: 1px solid var(--border); background: var(--surface); color: var(--text); border-radius: 999px; padding: 4px 12px; font-size: 12px; cursor: pointer; min-height: 2rem; }
+.lb-img { width: 100%; object-fit: contain; border-radius: var(--radius); display: block; }
 .field-table { width: 100%; border-collapse: collapse; margin-top: 12px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
 .field-table th, .field-table td { padding: 7px 12px; font-size: 14px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--border); }
 .field-table th { width: 7.5rem; color: var(--dim); font-weight: 500; background: var(--surface-alt); }
@@ -661,6 +673,17 @@ table.data-table.plain thead th { border-bottom: 1px solid var(--border); }
 }
 .footer-nav a:hover { background: var(--accent-soft); }
 .footer-nav a svg { width: 20px; height: 20px; }
+/* 言語切り替え（2027-01-02）: 本体の LanguageSwitcher と同じ、
+   フッター右端の小さなセレクト。 */
+.lang-switch {
+  margin-left: auto; display: inline-flex; align-items: center; gap: 6px;
+  font-size: 11px; color: var(--dim);
+}
+.lang-switch select {
+  border: 1px solid var(--border); border-radius: 999px;
+  background: var(--surface); color: var(--text);
+  font-size: 11px; padding: 4px 8px; min-height: 32px;
+}
 .site-footer p { font-size: 10px; color: var(--dim); margin: 1px auto; line-height: 1.5; max-width: 1152px; }
 .exported-at { max-width: 1152px; margin: 18px auto 0; padding: 0 12px; font-size: 11px; color: var(--dim); }
 
@@ -1763,17 +1786,10 @@ table.season-tbl tbody th { font-weight: 600; color: var(--text); }
 .mtjj-img { margin-top: 8px; max-width: 100%; border-radius: var(--radius); border: 1px solid var(--border); background: var(--surface); }
 .mtjj-tr { margin-top: 8px; border-radius: var(--radius); border: 1px solid var(--border); background: #fff; padding: 12px 16px; }
 .mtjj-tr p { white-space: pre-line; word-break: break-word; font-size: 13px; line-height: 1.7; color: #26282c; margin: 0; }
-/* ---------- スタッフ詳細の MTJJ タブ（本体 StaffDetailView の
-   タブバーと同じピルボタン。2027-01-02 移植） ---------- */
-.mtjj-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
-.mtjj-tabs button {
-  border: 1px solid var(--accent-soft-border); background: var(--accent-soft);
-  color: var(--accent-ink); border-radius: 999px; padding: 6px 16px;
-  font-size: 14px; font-weight: 600; cursor: pointer; min-height: 2rem;
-}
-.mtjj-tabs button[aria-selected="true"] {
-  border-color: var(--accent); background: var(--accent); color: var(--on-accent);
-}
+/* ---------- スタッフ詳細の MTJJ タブは、作品ページの
+   ページ切り替えバーと同じ .seg-bar を使う（本体の
+   SubTabBar 統一に合わせた。オーナー指示、2027-01-02）。
+   旧 .mtjj-tabs のピルボタン規則は廃止。 ---------- */
 /* ---------- MTJJ 長文タブ（本体 MtjjLongformTab と同じ:
    日付だけのメニュー＋選択した項目の詳細） ---------- */
 .lf-wrap { display: flex; flex-direction: column; gap: 16px; margin-top: 8px; }
@@ -1796,10 +1812,11 @@ table.season-tbl tbody th { font-weight: 600; color: var(--text); }
 }
 .lf-sec-title { font-family: var(--font-serif); font-size: 18px; font-weight: 600; margin: 0 0 8px; }
 .lf-sec-meta { margin-left: 8px; font-family: var(--font-sans); font-size: 14px; font-weight: 400; color: var(--dim); }
+.lf-imgs { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 12px; margin: 0 0 12px; }
 .lf-img {
-  display: block; width: 100%; max-width: 100%; object-fit: contain;
+  display: block; width: calc((100% - 24px) / 3); max-width: 224px; object-fit: contain;
   border: 1px solid var(--border); border-radius: var(--radius);
-  background: var(--surface); margin: 0 0 12px;
+  background: var(--surface); margin: 0;
 }
 /* 原文／翻訳ボックスの小ラベル（本体 .src-label と同じ） */
 .lf-label {

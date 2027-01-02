@@ -72,6 +72,111 @@
   function cleanXTitle(t) {
     return String(t || "").replace(/（X投稿より）/g, "").replace(/X投稿[:：]/g, "").trim();
   }
+  /* 言語切り替え（オーナー依頼、2027-01-02）: 本体
+     （client/src/i18n.tsx）と同じ2層方式の静的版。画面の文言は
+     UI_DICT で切り替え、原文の中国語は一切変更しない。資料の
+     翻訳文は日本語が正規データで、公開版はオフラインのため
+     その場の機械翻訳は行わず日本語のまま表示する（本体では
+     getContentTranslation が翻訳する）。言語セットは確定済み（2027-01-02）:
+     羅小黒の視聴地域の言語＝日本語・英語・韓国語・タイ語・
+     マレー語・インドネシア語・ベトナム語・フランス語の8言語。
+     中国語は切り替え対象に含めない（原文はそのまま）。
+     本体 LANGS / サーバーの lang enum と常に揃えること。選択は
+     localStorage（本体と同じキー）に保存する。 */
+  var UI_LANGS = ["ja", "en", "ko", "th", "ms", "id", "vi", "fr", "km", "fil", "ta", "pl"];
+  var UI_LANG_LABELS = {
+    ja: "日本語", en: "English", ko: "한국어", th: "ภาษาไทย", ms: "Bahasa Melayu",
+    id: "Bahasa Indonesia", vi: "Tiếng Việt", fr: "Français", km: "ខ្មែរ",
+    fil: "Filipino", ta: "தமிழ்", pl: "Polski"
+  };
+  var UI_DICT = {
+    "トップ": { en: "Top", ko: "홈", th: "หน้าแรก", ms: "Laman Utama", id: "Beranda", vi: "Trang chủ", fr: "Accueil", km: "ទំព័រដើម", fil: "Pangunahing pahina", ta: "முகப்பு", pl: "Strona główna" },
+    "キャラクター": { en: "Characters", ko: "캐릭터", th: "ตัวละคร", ms: "Watak", id: "Karakter", vi: "Nhân vật", fr: "Personnages", km: "តួអង្គ", fil: "Mga Karakter", ta: "கதாபாத்திரங்கள்", pl: "Postacie" },
+    "世界観": { en: "World", ko: "세계관", th: "โลกทัศน์", ms: "Dunia", id: "Dunia", vi: "Thế giới quan", fr: "Univers", km: "ពិភពលោក", fil: "Mundo", ta: "உலகம்", pl: "Świat" },
+    "公式コンテンツ": { en: "Official content", ko: "공식 콘텐츠", th: "เนื้อหาทางการ", ms: "Kandungan rasmi", id: "Konten resmi", vi: "Nội dung chính thức", fr: "Contenu officiel", km: "ខ្លឹមសារផ្លូវការ", fil: "Opisyal na Nilalaman", ta: "அதிகாரப்பூர்வ உள்ளடக்கம்", pl: "Oficjalne treści" },
+    "公式アカウント": { en: "Official accounts", ko: "공식 계정", th: "บัญชีทางการ", ms: "Akaun rasmi", id: "Akun resmi", vi: "Tài khoản chính thức", fr: "Comptes officiels", km: "គណនីផ្លូវការ", fil: "Mga Opisyal na Account", ta: "அதிகாரப்பூர்வ கணக்குகள்", pl: "Oficjalne konta" },
+    "スタッフ": { en: "Staff", ko: "스태프", th: "ทีมงาน", ms: "Staf", id: "Staf", vi: "Đội ngũ", fr: "Équipe", km: "បុគ្គលិក", fil: "Mga Tauhan", ta: "பணியாளர்கள்", pl: "Zespół" },
+    "グッズ": { en: "Goods", ko: "굿즈", th: "สินค้า", ms: "Barangan", id: "Produk", vi: "Hàng hóa", fr: "Produits dérivés", km: "ទំនិញ", fil: "Mga Produkto", ta: "பொருட்கள்", pl: "Towary" },
+    "羅小黒で学ぶ中国語": { en: "Learn Chinese with Luo Xiaohei", ko: "뤄샤오헤이와 함께 중국어 배우기", th: "เรียนภาษาจีนกับหลัวเสี่ยวเฮย", ms: "Belajar bahasa Cina bersama Luo Xiaohei", id: "Belajar bahasa Mandarin bersama Luo Xiaohei", vi: "Học tiếng Trung cùng La Tiểu Hắc", fr: "Apprendre le chinois avec Luo Xiaohei", km: "រៀនភាសាចិនជាមួយ Luo Xiaohei", fil: "Matuto ng Tsino kasama si Luo Xiaohei", ta: "லுவோ சியாவோஹேயுடன் சீன மொழி கற்கவும்", pl: "Ucz się chińskiego z Luo Xiaohei" },
+    "原文": { en: "Original text", ko: "원문", th: "ต้นฉบับ", ms: "Teks asal", id: "Teks asli", vi: "Văn bản gốc", fr: "Texte original", km: "អត្ថបទដើម", fil: "Orihinal na Teksto", ta: "மூல உரை", pl: "Tekst oryginalny" },
+    "翻訳": { en: "Translation", ko: "번역", th: "คำแปล", ms: "Terjemahan", id: "Terjemahan", vi: "Bản dịch", fr: "Traduction", km: "ការបកប្រែ", fil: "Pagsasalin", ta: "மொழிபெயர்ப்பு", pl: "Tłumaczenie" },
+    "投稿者": { en: "Posted by", ko: "게시자", th: "ผู้โพสต์", ms: "Pengirim", id: "Pengirim", vi: "Người đăng", fr: "Publié par", km: "អ្នកបង្ហោះ", fil: "Nag-post", ta: "பதிவிட்டவர்", pl: "Autor wpisu" },
+    "投稿日": { en: "Date posted", ko: "게시일", th: "วันที่โพสต์", ms: "Tarikh kiriman", id: "Tanggal kirim", vi: "Ngày đăng", fr: "Date de publication", km: "កាលបរិច្ឆេទបង្ហោះ", fil: "Petsa ng Pag-post", ta: "பதிவிட்ட தேதி", pl: "Data publikacji" },
+    "要約": { en: "Summary", ko: "요약", th: "สรุป", ms: "Ringkasan", id: "Ringkasan", vi: "Tóm tắt", fr: "Résumé", km: "សង្ខេប", fil: "Buod", ta: "சுருக்கம்", pl: "Podsumowanie" },
+    "テキスト": { en: "Text", ko: "텍스트", th: "ข้อความ", ms: "Teks", id: "Teks", vi: "Văn bản", fr: "Texte", km: "អត្ថបទ", fil: "Teksto", ta: "உரை", pl: "Tekst" },
+    "言語": { en: "Language", ko: "언어", th: "ภาษา", ms: "Bahasa", id: "Bahasa", vi: "Ngôn ngữ", fr: "Langue", km: "ភាសា", fil: "Wika", ta: "மொழி", pl: "Język" },
+    "ニュースはまだ登録されていません。": { en: "No news has been registered yet.", ko: "아직 등록된 뉴스가 없습니다.", th: "ยังไม่มีข่าวที่ลงทะเบียน", ms: "Belum ada berita yang didaftarkan.", id: "Belum ada berita yang terdaftar.", vi: "Chưa có tin tức nào được đăng ký.", fr: "Aucune actualité enregistrée pour le moment.", km: "មិនទាន់មានព័ត៌មានដែលបានចុះបញ្ជីទេ។", fil: "Wala pang nakarehistrong balita.", ta: "இன்னும் செய்திகள் எதுவும் பதிவு செய்யப்படவில்லை.", pl: "Nie zarejestrowano jeszcze żadnych aktualności." },
+    "グッズの資料はまだありません。": { en: "No goods materials yet.", ko: "아직 굿즈 자료가 없습니다.", th: "ยังไม่มีเอกสารสินค้า", ms: "Belum ada bahan barangan.", id: "Belum ada materi produk.", vi: "Chưa có tài liệu hàng hóa.", fr: "Aucun document sur les produits pour le moment.", km: "មិនទាន់មានឯកសារទំនិញទេ។", fil: "Wala pang mga materyal ng produkto.", ta: "இன்னும் பொருட்கள் தொடர்பான ஆவணங்கள் இல்லை.", pl: "Nie ma jeszcze materiałów o towarach." },
+    "グッズ一覧": { en: "All goods", ko: "굿즈 목록", th: "สินค้าทั้งหมด", ms: "Semua barangan", id: "Semua produk", vi: "Tất cả hàng hóa", fr: "Tous les produits", km: "ទំនិញទាំងអស់", fil: "Lahat ng Produkto", ta: "அனைத்து பொருட்களும்", pl: "Wszystkie towary" },
+    "直近の予定はありません。": { en: "Nothing scheduled soon.", ko: "예정된 일정이 없습니다.", th: "ไม่มีกำหนดการเร็ว ๆ นี้", ms: "Tiada jadual dalam masa terdekat.", id: "Tidak ada jadwal dalam waktu dekat.", vi: "Không có lịch trình sắp tới.", fr: "Rien de prévu prochainement.", km: "មិនមានកាលវិភាគឆាប់ៗនេះទេ។", fil: "Walang nakaiskedyul sa lalong madaling panahon.", ta: "விரைவில் எந்த அட்டவணையும் இல்லை.", pl: "Brak nadchodzących wydarzeń." },
+    "画像は公式アカウント等の投稿からの引用です。": { en: "Images are quoted from posts by official accounts and others.", ko: "이미지는 공식 계정 등의 게시물에서 인용한 것입니다.", th: "รูปภาพอ้างอิงจากโพสต์ของบัญชีทางการและอื่น ๆ", ms: "Imej dipetik daripada kiriman akaun rasmi dan lain-lain.", id: "Gambar dikutip dari kiriman akun resmi dan lainnya.", vi: "Hình ảnh được trích dẫn từ bài đăng của các tài khoản chính thức và khác.", fr: "Les images sont citées de publications de comptes officiels et autres.", km: "រូបភាពត្រូវបានដកស្រង់ចេញពីការបង្ហោះរបស់គណនីផ្លូវការ និងផ្សេងៗទៀត។", fil: "Ang mga larawan ay sinipi mula sa mga post ng mga opisyal na account at iba pa.", ta: "படங்கள் அதிகாரப்பூர்வ கணக்குகள் மற்றும் பிறவற்றின் பதிவுகளிலிருந்து மேற்கோள் காட்டப்பட்டவை.", pl: "Obrazy pochodzą z wpisów oficjalnych kont i innych źródeł." },
+    "フリー検索": { en: "Free search", ko: "자유 검색", th: "ค้นหาอิสระ", ms: "Carian bebas", id: "Pencarian bebas", vi: "Tìm kiếm tự do", fr: "Recherche libre", km: "ស្វែងរកដោយសេរី", fil: "Malayang Paghahanap", ta: "இலவச தேடல்", pl: "Wyszukiwanie swobodne" },
+    "タグ検索": { en: "Tag search", ko: "태그 검색", th: "ค้นหาด้วยแท็ก", ms: "Carian tag", id: "Pencarian tag", vi: "Tìm theo thẻ", fr: "Recherche par tags", km: "ស្វែងរកតាមស្លាក", fil: "Paghahanap ayon sa Tag", ta: "குறிச்சொல் தேடல்", pl: "Wyszukiwanie po tagach" },
+    "作品別": { en: "By work", ko: "작품별", th: "ตามผลงาน", ms: "Mengikut karya", id: "Menurut karya", vi: "Theo tác phẩm", fr: "Par œuvre", km: "តាមស្នាដៃ", fil: "Ayon sa Akda", ta: "படைப்பு வாரியாக", pl: "Według dzieła" },
+    "キャラ検索": { en: "Character search", ko: "캐릭터 검색", th: "ค้นหาตัวละคร", ms: "Carian watak", id: "Pencarian karakter", vi: "Tìm nhân vật", fr: "Recherche de personnages", km: "ស្វែងរកតួអង្គ", fil: "Paghahanap ng Karakter", ta: "கதாபாத்திர தேடல்", pl: "Wyszukiwanie postaci" }
+  };
+  var uiLang = (function () {
+    try {
+      var s = localStorage.getItem("lxhdb-lang");
+      if (s && UI_LANGS.indexOf(s) >= 0) return s;
+    } catch (e) { /* storage 不可の環境では日本語 */ }
+    return "ja";
+  })();
+  function t(jp) {
+    if (uiLang === "ja") return jp;
+    var e = UI_DICT[jp];
+    return (e && e[uiLang]) || jp;
+  }
+  /* New パネルの表示タイトル（オーナー依頼、2027-01-02）:
+     本体の newsTitleOf と同じ — 投稿者が MTJJ の行は原文
+     タイトル（《造孽啊集》）で表示し、他は保存タイトルそのまま。
+     表示だけの変換で、データは書き換えない。 */
+  function newsTitleOf(m) {
+    var title = cleanXTitle(m.title);
+    var a = String(m.author || "").trim().replace(/^@+/, "");
+    if (a !== "MTJJ木头" && a !== "MTJJ") return title;
+    return title.replace(/造孽あ集/g, "造孽啊集");
+  }
+  /* ヘッダー・フッターの固定文言へ現在の言語を適用する
+     （index.html 側の要素: フッターナビの title / aria-label、
+     免責1行目、検索プレースホルダとタブ）。 */
+  function applyChromeLang() {
+    document.querySelectorAll(".footer-nav a").forEach(function (a) {
+      var jp = a.getAttribute("data-jp-label") || a.getAttribute("aria-label") || "";
+      if (!jp) return;
+      a.setAttribute("data-jp-label", jp);
+      var v = t(jp);
+      a.setAttribute("aria-label", v);
+      a.setAttribute("title", v);
+    });
+    var note = document.getElementById("footer-note-1");
+    if (note) note.textContent = t("画像は公式アカウント等の投稿からの引用です。");
+    var input = document.getElementById("search-input");
+    if (input) input.setAttribute("placeholder", t("フリー検索"));
+    document.querySelectorAll("[data-search-tab]").forEach(function (tab) {
+      var key = tab.getAttribute("data-search-tab");
+      var jp = key === "tags" ? "タグ検索" : key === "works" ? "作品別" : key === "charas" ? "キャラ検索" : "";
+      if (jp) tab.textContent = t(jp);
+    });
+    var sel = document.getElementById("lang-select");
+    if (sel) sel.value = uiLang;
+    var ll = document.getElementById("lang-switch-label");
+    if (ll) ll.textContent = t("言語");
+  }
+  function initLangSwitcher() {
+    var sel = document.getElementById("lang-select");
+    if (!sel) return;
+    sel.innerHTML = UI_LANGS.map(function (c) {
+      return '<option value="' + c + '">' + esc(UI_LANG_LABELS[c] || c) + "</option>";
+    }).join("");
+    sel.value = uiLang;
+    sel.addEventListener("change", function () {
+      uiLang = sel.value;
+      try { localStorage.setItem("lxhdb-lang", uiLang); } catch (e) { /* 保存できない環境では今回の表示だけ */ }
+      applyChromeLang();
+      route();
+    });
+  }
   function pad2(n) { return String(n).padStart(2, "0"); }
   function fmtYyMmDd(d) {
     if (!d) return "";
@@ -698,7 +803,7 @@
     var items = (links || []).filter(function (l) { return l.url; });
     if (!items.length) return "";
     return '<span class="sns-row">' + items.map(function (l) {
-      return '<a class="sns-link" href="' + esc(l.url) + '" target="_blank" rel="noopener" title="' + esc(l.label) + '" aria-label="' + esc(l.label) + '">' + brandGlyphSvg(l.icon || brandIconForUrl(l.url), 14) + "</a>";
+      return '<a class="sns-link" href="' + esc(l.url) + '" target="_blank" rel="noopener" title="' + esc(l.label) + '" aria-label="' + esc(l.label) + '">' + brandGlyphSvg(brandIconForUrl(l.url), 14) + "</a>";
     }).join("") + "</span>";
   }
   /* 本体の QuoteSourceBlock と同じ（サイドバーの項目） */
@@ -1217,7 +1322,7 @@
     if (h.indexOf("instagram") >= 0) return BRAND_ICONS.instagram;
     if (h.indexOf("xiaohongshu") >= 0 || h.indexOf("xhslink") >= 0 || h.indexOf("rednote") >= 0) return BRAND_ICONS.xiaohongshu;
     if (h.indexOf("pixiv") >= 0) return BRAND_ICONS.pixiv;
-    if (h.indexOf("taobao") >= 0 || h.indexOf("tmall") >= 0) return BRAND_ICONS.taobao;
+    if (h.indexOf("taobao") >= 0 || h.indexOf("tmall") >= 0 || h === "tb.cn" || h.endsWith(".tb.cn")) return BRAND_ICONS.taobao;
     if (h.indexOf("tiktok") >= 0) return BRAND_ICONS.tiktok;
     return null;
   }
@@ -1423,15 +1528,15 @@
     var bg = futureBgSrc();
     var html = '<div class="home-panels">';
     html += '<section class="panel grad-tile" aria-label="最新ニュースリスト"><h2>New</h2>';
-    if (!news.length) html += '<p style="font-size:14px;color:var(--tile-sub)">ニュースはまだ登録されていません。</p>';
+    if (!news.length) html += '<p style="font-size:14px;color:var(--tile-sub)">' + esc(t("ニュースはまだ登録されていません。")) + "</p>";
     news.forEach(function (m, i) {
       var href = /^local-mtjj-qa-zaonie\d+-/.test(m.id)
         ? "#/zaonie/" + encodeURIComponent(m.id)
         : "#/material/" + encodeURIComponent(m.id) + "?from=new";
-      var line = '<a class="news-line" href="' + href + '" aria-label="「' + esc(cleanXTitle(m.title)) + '」を開く">' +
+      var line = '<a class="news-line" href="' + href + '" aria-label="「' + esc(newsTitleOf(m)) + '」を開く">' +
         '<span class="date">' + esc(fmtYyMmDd(m.postedAt)) + "</span>" +
         (m.imageUrl ? imgTag(m.imageUrl, m.title, "thumb", "thumb") : '<span class="thumb"></span>') +
-        '<span class="title">' + esc(cleanXTitle(m.title)) + "</span></a>";
+        '<span class="title">' + esc(newsTitleOf(m)) + "</span></a>";
       html += i === 0 ? '<div class="first-line">' + line + "</div>" : "";
       if (i === 0) html += "<ul>";
       if (i > 0) html += "<li>" + line + "</li>";
@@ -1440,7 +1545,7 @@
     html += "</section>";
     html += '<div class="future-wrap"><section class="panel grad-tile" aria-label="今後の予定"><h2>Future</h2>';
     if (bg) html += '<img class="future-bg" src="' + esc(bg) + '" alt="" aria-hidden="true" referrerpolicy="no-referrer" onerror="this.remove()">';
-    if (!fes.length) html += '<p style="font-size:12px;color:var(--tile-sub)">直近の予定はありません。</p>';
+    if (!fes.length) html += '<p style="font-size:12px;color:var(--tile-sub)">' + esc(t("直近の予定はありません。")) + "</p>";
     fes.forEach(function (e, i) {
       var href = e.material ? "#/material/" + encodeURIComponent(e.material.id) : "#/list?type=" + encodeURIComponent(e.kind === "term" ? "節気絵" : "季節絵");
       var line = '<a class="future-line" href="' + href + '" aria-label="「' + esc(e.title) + '」を開く">' +
@@ -1457,14 +1562,14 @@
        イル）を置き、クリックで全体図ダイアログを開く。 */
     html += '<div class="world-chart-row"><button type="button" class="world-chart-btn" id="world-chart-open" aria-label="罗小黑の世界を開く">' +
       '<img class="world-chart-thumb" src="assets/luo-xiaohei-world-2026.png" alt="羅小黒の世界 2026Ver 全体図" loading="lazy">罗小黑の世界</button></div></div></div>';
-    html += '<div class="portal-grid">' + TILES.map(function (t) {
-      return '<a class="portal-tile grad-tile" href="' + t[1] + '"><span class="tile-label">' + esc(t[0]) + "</span>" +
-        '<svg class="tile-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + t[2] + "</svg></a>";
+    html += '<div class="portal-grid">' + TILES.map(function (tile) {
+      return '<a class="portal-tile grad-tile" href="' + tile[1] + '"><span class="tile-label">' + esc(t(tile[0])) + "</span>" +
+        '<svg class="tile-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + tile[2] + "</svg></a>";
     }).join("") + "</div>";
     html += '<section class="card-panel" aria-label="New Goods"><div class="panel-head"><h2>New Goods</h2>' +
-      '<a class="more-link" href="#/goods">グッズ一覧 →</a></div>';
+      '<a class="more-link" href="#/goods">' + esc(t("グッズ一覧")) + " →</a></div>";
     html += goods.length ? '<div style="margin-top:12px">' + tileGrid(goods, true, "goods") + "</div>"
-      : '<p class="sub-note" style="margin-top:8px">グッズの資料はまだありません。</p>';
+      : '<p class="sub-note" style="margin-top:8px">' + esc(t("グッズの資料はまだありません。")) + "</p>";
     html += "</section>";
     app.innerHTML = html;
     fixImages(app);
@@ -1522,7 +1627,7 @@
       return '<div class="poem-box" id="zaonie-item-' + esc(m.id) + '">' +
         '<h3 style="margin:0 0 6px;font-size:16px">Q&amp;A ' + (i + 1) + (m.synopsis ? " — " + esc(m.synopsis) : "") + "</h3>" +
         (m.textNote ? '<div style="white-space:pre-wrap;font-size:14px;line-height:1.8">' + esc(m.textNote) + "</div>" : "") +
-        (m.translation ? '<div style="margin-top:10px;padding-top:10px;border-top:1px dashed var(--border)"><div style="font-size:12px;font-weight:600;color:var(--dim);margin-bottom:4px">翻訳</div><div style="white-space:pre-wrap;font-size:14px;line-height:1.8">' + esc(m.translation) + "</div></div>" : "") +
+        (m.translation ? '<div style="margin-top:10px;padding-top:10px;border-top:1px dashed var(--border)"><div style="font-size:12px;font-weight:600;color:var(--dim);margin-bottom:4px">' + esc(t("翻訳")) + '</div><div style="white-space:pre-wrap;font-size:14px;line-height:1.8">' + esc(m.translation) + "</div></div>" : "") +
         "</div>";
     }).join("");
     if (anchor.weiboUrl) {
@@ -2851,7 +2956,7 @@ return lo === hi? String(lo): lo + "-" + hi;
         ? '<img src="' + esc(target.imageUrl) + '" alt="" loading="lazy" referrerpolicy="no-referrer" data-glyph="' + esc(glyphChar(r.name)) + '" data-glyphcls="rel-glyph">'
         : '<span class="rel-glyph" aria-hidden="true">' + esc(glyphChar(r.name)) + "</span>";
       var inner = face + '<span class="rel-chip">' + esc(r.relation) + '</span><span class="rel-name">' + esc(r.name) +
-        (target && target.nameJp ? '<span class="rel-name jp">' + esc(maskHiddenNames(target.nameJp)) + "</span>" : "") + "</span>";
+        (target && target.nameJp && target.nameJp !== r.name ? '<span class="rel-name jp">' + esc(maskHiddenNames(target.nameJp)) + "</span>" : "") + "</span>";
       if (target) return '<li><a class="rel-row" href="#/character/' + encodeURIComponent(target.id) + '">' + inner + "</a></li>";
       return '<li><span class="rel-row">' + inner + "</span></li>";
     }).join("") + "</ul></section>";
@@ -2941,8 +3046,12 @@ return lo === hi? String(lo): lo + "-" + hi;
       ? '<img class="avatar" src="' + esc(c.imageUrl) + '" alt="' + esc(c.imageAlt || primary) + '" loading="lazy" referrerpolicy="no-referrer" data-glyph="' + esc(glyphChar(primary)) + '" data-glyphcls="avatar-glyph">'
       : '<span class="avatar-glyph" aria-hidden="true">' + esc(glyphChar(primary)) + "</span>";
     var jpLine = "";
-    if (c.nameJp) {
-      jpLine = '<p class="name-jp"><span class="name-lang">JP</span> ' + esc(maskHiddenNames(c.nameJp)) +
+    /* 本体のヘッダーと同じ (owner spec, 2027-01-02): 日本名が
+       中国名と全く同じ字のときは日本名を出さない（日本語読み
+       があればそれだけを出す）。 */
+    if (c.nameJp && (c.nameJp !== primary || c.jpYomi)) {
+      jpLine = '<p class="name-jp"><span class="name-lang">JP</span> ' +
+        (c.nameJp !== primary ? esc(maskHiddenNames(c.nameJp)) : "") +
         (c.jpYomi ? ' <span class="name-sub">' + esc(c.jpYomi) + "</span>" : "") + "</p>";
     }
     var sub = "";
@@ -3193,7 +3302,7 @@ return lo === hi? String(lo): lo + "-" + hi;
     var h = '<section style="margin-top:24px" aria-label="絵師による詳細">' + sectionTitle("絵師による詳細");
     if (m.illustrator) h += '<p class="ill-by">絵師：' + staffLinkedTextHtml(m.illustrator) + "</p>";
     h += '<div class="ill-box">';
-    if (inlineOriginal) h += '<h3 class="ill-h">原文</h3>' + materialTextHtml(inlineOriginal);
+    if (inlineOriginal) h += '<h3 class="ill-h">' + esc(t("原文")) + '</h3>' + materialTextHtml(inlineOriginal);
     if (inlineJp) h += '<h3 class="ill-h" style="margin-top:12px">日本語訳</h3>' + materialTextHtml(inlineJp);
     if (inlineUrl && visibleUrl(inlineUrl)) {
       h += '<div style="margin-top:12px">' + snsLinksHtml([{ label: "絵師が回答した投稿（Weibo）", url: visibleUrl(inlineUrl), icon: BRAND_ICONS.weibo }]) + "</div>";
@@ -3370,8 +3479,8 @@ return lo === hi? String(lo): lo + "-" + hi;
     var translation = m.translation || null;
     if (original || translation) {
       h += '<div class="tp-boxes' + (original && translation ? " two" : "") + '" style="margin-top:16px">' +
-        (original ? '<div class="white-box tp-box"><h3 class="tp-box-h">原文</h3>' + materialTextHtml(original) + "</div>" : "") +
-        (translation ? '<div class="white-box tp-box"><h3 class="tp-box-h">翻訳</h3>' + materialTextHtml(translation) + "</div>" : "") +
+        (original ? '<div class="white-box tp-box"><h3 class="tp-box-h">' + esc(t("原文")) + '</h3>' + materialTextHtml(original) + "</div>" : "") +
+        (translation ? '<div class="white-box tp-box"><h3 class="tp-box-h">' + esc(t("翻訳")) + '</h3>' + materialTextHtml(translation) + "</div>" : "") +
         "</div>";
     }
     var quote = quoteBlockHtml(m);
@@ -3418,15 +3527,15 @@ return lo === hi? String(lo): lo + "-" + hi;
     var shownTranslation = m.translation || null;
     var xh = backHtml;
     xh += '<div class="detail-head"><h1>' + esc(title) + "</h1></div>";
-    if (img) xh += '<div style="margin-top:16px"><img class="detail-img" src="' + esc(img) + '" alt="' + esc(materialAltOf(m)) + '" referrerpolicy="no-referrer" data-glyph="' + esc(glyphChar(title)) + '" data-glyphcls="detail-glyph"></div>';
+    if (img) xh += '<div style="margin-top:16px"><img class="detail-img" data-zoom src="' + esc(img) + '" alt="' + esc(materialAltOf(m)) + '" referrerpolicy="no-referrer" data-glyph="' + esc(glyphChar(title)) + '" data-glyphcls="detail-glyph"></div>';
     if (img) xh += imageCharaChipsHtml(m, 0);
     xh += '<div class="x-link-row">' + snsLinksHtml([
       { label: "X (Twitter)", url: visibleUrl(m.twitterUrl), icon: BRAND_ICONS.x },
       { label: "リンク", url: visibleUrl(m.url) },
       { label: "リンク2", url: visibleUrl(m.url2) }
     ]) + (m.postedAt ? '<span class="x-date">' + esc(fmtDate(m.postedAt)) + "</span>" : "") + "</div>";
-    if (shownTranslation) xh += '<section class="detail-section"><h2>翻訳</h2>' + materialTextHtml(shownTranslation) + "</section>";
-    if (ownText) xh += '<section class="detail-section"><h2>原文</h2>' + materialTextHtml(stripXProvenanceText(ownText)) + "</section>";
+    if (shownTranslation) xh += '<section class="detail-section"><h2>' + esc(t("翻訳")) + '</h2>' + materialTextHtml(shownTranslation) + "</section>";
+    if (ownText) xh += '<section class="detail-section"><h2>' + esc(t("原文")) + '</h2>' + materialTextHtml(stripXProvenanceText(ownText)) + "</section>";
     var xq = quoteBlockHtml(m);
     if (xq) xh += '<div style="margin-top:20px;max-width:640px">' + xq + "</div>";
     if (m.poemTitle || m.poemAuthor || m.poemEra || m.poemText || m.poemTranslation) xh += poemSectionHtml(m);
@@ -3496,13 +3605,13 @@ return lo === hi? String(lo): lo + "-" + hi;
     if (m.pictureEra) main += '<section class="detail-section"><h2>絵の時代</h2><p class="body-text">' + esc(m.pictureEra) + "</p></section>";
     if (m.synopsis) main += '<section class="detail-section"><h2>要約</h2><p class="body-text">' + esc(m.synopsis) + "</p></section>";
     if (ownText && !isSeasonal && !hideOriginal) {
-      main += '<section class="detail-section"><h2>' + (img ? "テキスト" : "原文") + "</h2>" + materialTextHtml(ownText) + "</section>";
+      main += '<section class="detail-section"><h2>' + (img ? t("テキスト") : t("原文")) + "</h2>" + materialTextHtml(ownText) + "</section>";
     }
     if (shownTranslation && !(isSeasonal && isCommentDerivedText(shownTranslation))) {
       if (hideOriginal) {
-        main += '<section class="detail-section"><h2>翻訳</h2><div class="white-box">' + materialTextHtml(shownTranslation) + "</div></section>";
+        main += '<section class="detail-section"><h2>' + esc(t("翻訳")) + '</h2><div class="white-box">' + materialTextHtml(shownTranslation) + "</div></section>";
       } else {
-        main += '<section class="detail-section"><h2>翻訳</h2>' + materialTextHtml(shownTranslation) + "</section>";
+        main += '<section class="detail-section"><h2>' + esc(t("翻訳")) + '</h2>' + materialTextHtml(shownTranslation) + "</section>";
       }
     }
     if (!isSeasonal) main += poemSectionHtml(m);
@@ -3744,7 +3853,7 @@ return lo === hi? String(lo): lo + "-" + hi;
       html += '<section class="detail-section"><h2>あらすじ</h2><div class="white-box"><p class="body-text" style="margin:0">' + esc(synopsis) + "</p></div></section>";
     }
     if (translation) {
-      html += '<section class="detail-section"><h2>翻訳</h2><div class="white-box">' + materialTextHtml(translation) + "</div></section>";
+      html += '<section class="detail-section"><h2>' + esc(t("翻訳")) + '</h2><div class="white-box">' + materialTextHtml(translation) + "</div></section>";
     } else if ((D.episodeTranslationLocked || {})[String(n)]) {
       /* 第42〜46話のゲート: 静的版では解錠できないため、本体と
          同じ破線枠・見出し・説明文だけを出し、入力欄は置かない
@@ -4000,7 +4109,7 @@ return lo === hi? String(lo): lo + "-" + hi;
       textHtml += '<section class="detail-section"><h2>あらすじ</h2><div class="white-box"><p class="body-text" style="margin:0">' + esc(synopsis) + "</p></div></section>";
     }
     if (translation) {
-      textHtml += '<section class="detail-section"><h2>翻訳</h2><div class="white-box">' + materialTextHtml(translation) + "</div></section>";
+      textHtml += '<section class="detail-section"><h2>' + esc(t("翻訳")) + '</h2><div class="white-box">' + materialTextHtml(translation) + "</div></section>";
     }
     var repItems = ((D.chapterReposts || {})[g.primary.id] || []).map(function (x) { return matById[x]; }).filter(Boolean);
     var repostHtml = repostTableHtml(repItems);
@@ -4190,11 +4299,15 @@ return lo === hi? String(lo): lo + "-" + hi;
         titleImgs.map(function (src) {
           return '<img class="ep-title-img" src="' + esc(src) + '" alt="第' + epNo + '話のタイトルカード（Cat.' + epNo + '）" loading="lazy" referrerpolicy="no-referrer">';
         }).join("") + "</div></section></div>";
-    } else if (m.imageUrl) html += '<div style="margin-top:12px"><img class="detail-img" src="' + esc(m.imageUrl) + '" alt="' + esc(title) + '" referrerpolicy="no-referrer" onerror="this.parentElement.style.display=\'none\'"></div>' + imageCharaChipsHtml(m, 0);
-    if (m.extraImages && m.extraImages.length) {
-      html += m.extraImages.map(function (src, i) {
-        return '<div style="margin-top:12px"><img class="detail-img" src="' + esc(src) + '" alt="' + esc(title) + '" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentElement.style.display=\'none\'"></div>' + imageCharaChipsHtml(m, i + 1);
-      }).join("");
+    } else if (m.imageUrl && !(m.extraImages && m.extraImages.length)) html += '<div style="margin-top:12px"><img class="detail-img" data-zoom src="' + esc(m.imageUrl) + '" alt="' + esc(title) + '" referrerpolicy="no-referrer" onerror="this.parentElement.style.display=\'none\'"></div>' + imageCharaChipsHtml(m, 0);
+    /* 複数画像は小さく横並び（1/3幅のサムネイル、クリックで
+       拡大）。本体の画像仕様と同じ（オーナー仕様、
+       2027-01-02）。単一画像は従来の大きさで、拡大だけ付く。 */
+    if (m.imageUrl && m.extraImages && m.extraImages.length) {
+      var stripImgs = [m.imageUrl].concat(m.extraImages);
+      html += '<div class="img-strip">' + stripImgs.map(function (src, i) {
+        return '<figure class="img-fig"><img class="img-thumb" data-zoom src="' + esc(src) + '" alt="' + esc(title) + '" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentElement.style.display=\'none\'">' + imageCharaChipsHtml(m, i) + "</figure>";
+      }).join("") + "</div>";
     }
     var rows = "";
     rows += fieldRow("投稿日", fmtDate(m.postedAt));
@@ -4245,12 +4358,12 @@ return lo === hi? String(lo): lo + "-" + hi;
         "</div>" +
         '<p class="ra-note">ブラウザ内蔵の音声合成で、下の翻訳文を文ごとに日本語で読み上げます（声は端末の音声設定に依存します）。</p>' +
         "</section>" +
-        '<h3 class="group-title">翻訳</h3><div class="intro-box" style="margin-top:0">' +
+        '<h3 class="group-title">' + esc(t("翻訳")) + '</h3><div class="intro-box" style="margin-top:0">' +
         raChunks.map(function (c, i) {
           return '<span data-ra-chunk="' + i + '">' + esc(c.display) + "</span>";
         }).join("") + "</div>";
     } else if (m.translation) {
-      html += '<h3 class="group-title">翻訳</h3><div class="intro-box" style="margin-top:0">' + esc(m.translation) + "</div>";
+      html += '<h3 class="group-title">' + esc(t("翻訳")) + '</h3><div class="intro-box" style="margin-top:0">' + esc(m.translation) + "</div>";
     }
     if (m.quoteText || m.quoteAuthor || m.quoteUrl) {
       html += '<h3 class="group-title">引用元</h3><div class="intro-box" style="margin-top:0">' +
@@ -4534,6 +4647,31 @@ return lo === hi? String(lo): lo + "-" + hi;
   function byDateTitleAsc(a, b) {
     return (a.postedAt || "").localeCompare(b.postedAt || "") || String(a.title).localeCompare(String(b.title));
   }
+  /* postedAt を yyyymmdd 数値にする（本体の postedNum と
+     同じ）。放映/上映プールが初回分の投稿を除くために使う。 */
+  function postedNumOf(s) {
+    if (!s) return null;
+    var m = /(\d{4})[-/](\d{1,2})[-/](\d{1,2})/.exec(s);
+    return m ? Number(m[1]) * 10000 + Number(m[2]) * 100 + Number(m[3]) : null;
+  }
+  /* 期間の最初の完全な日付を ISO 文字列で返す（本体の
+     periodStartOf と同じ）。 */
+  function periodStartOfStr(period) {
+    if (!period) return null;
+    var jp = /(\d{4})年(\d{1,2})月(\d{1,2})日/.exec(period);
+    if (jp) return jp[1] + "-" + ("0" + jp[2]).slice(-2) + "-" + ("0" + jp[3]).slice(-2);
+    var iso = /(\d{4})[-/](\d{1,2})[-/](\d{1,2})/.exec(period);
+    if (iso) return iso[1] + "-" + ("0" + iso[2]).slice(-2) + "-" + ("0" + iso[3]).slice(-2);
+    return null;
+  }
+  /* 放映/上映プールの並び順（本体の byActualDateTitle と
+     同じ）: 実際の放映/上映日（期間の初日、無ければ投稿日）
+     の昇順、同日はタイトル順。 */
+  function byActualDateTitleAsc(a, b) {
+    var da = postedNumOf(periodStartOfStr(a.period) || a.postedAt) || 0;
+    var db = postedNumOf(periodStartOfStr(b.period) || b.postedAt) || 0;
+    return da - db || String(a.title).localeCompare(String(b.title));
+  }
   function dedupeById(list) {
     var seen = {}, out = [];
     list.forEach(function (m) { if (!seen[m.id]) { seen[m.id] = 1; out.push(m); } });
@@ -4760,8 +4898,8 @@ return lo === hi? String(lo): lo + "-" + hi;
     var boxes = "";
     if (original || translation) {
       boxes = '<div class="tp-boxes' + (original && translation ? " two" : "") + '">' +
-        (original ? '<div class="white-box tp-box"><h3 class="tp-box-h">原文</h3>' + materialTextHtml(original) + "</div>" : "") +
-        (translation ? '<div class="white-box tp-box"><h3 class="tp-box-h">翻訳</h3>' + materialTextHtml(translation) + "</div>" : "") +
+        (original ? '<div class="white-box tp-box"><h3 class="tp-box-h">' + esc(t("原文")) + '</h3>' + materialTextHtml(original) + "</div>" : "") +
+        (translation ? '<div class="white-box tp-box"><h3 class="tp-box-h">' + esc(t("翻訳")) + '</h3>' + materialTextHtml(translation) + "</div>" : "") +
         "</div>";
     }
     var head = [fmtDate(m.postedAt), m.author].filter(Boolean).join("・");
@@ -5237,6 +5375,7 @@ return lo === hi? String(lo): lo + "-" + hi;
     // 表にまとめて出す（オーナー指示、2026-12-28: 小見出し
     // 分割の仕様は消去。本体と同じ）。
     var tabs = [{ key: "gaiyo", label: "概要" }];
+    tabs.push({ key: "screenings", label: "放映/上映" });
     if (episodeItems.some(function (m) { return episodeNumOf(m, "tv") != null; })) tabs.push({ key: "episodes", label: "話一覧" });
     tabs.push({ key: "staff", label: "Staff" }, { key: "aterekko", label: "アテレコ風景" }, { key: "promo", label: "宣伝" }, { key: "info", label: "情報" });
     var cur = "gaiyo";
@@ -5250,7 +5389,8 @@ return lo === hi? String(lo): lo + "-" + hi;
       if (cur === "gaiyo") {
         html += tvOverviewHtml(filings, books, posters);
         if (!tvAll.length) html += '<p class="empty-note">TVアニメ版の資料はまだありません。</p>';
-      } else if (cur === "episodes") html += tvEpisodeTableHtml(episodeItems);
+      } else if (cur === "screenings") html += tvScreeningsHtml();
+      else if (cur === "episodes") html += tvEpisodeTableHtml(episodeItems);
       else if (cur === "staff") html += tvStaffHtml();
       else if (cur === "aterekko") html += aterekkoGalleryHtml("tv");
       else if (cur === "promo") {
@@ -5391,6 +5531,39 @@ return lo === hi? String(lo): lo + "-" + hi;
       // 側への混入を防ぐ）。
       koneta: materials.filter(function (m) { return (hasType(m, "小ネタ") || m.id === "27bd5589-0035-8051-9c9c-cee380ac22f7") && ofMovie(m); }),
       fanart: materials.filter(function (m) { return hasType(m, "FanArt") && ofMovie(m); }),
+      // 放映/上映タブ用（本体の MovieViewData.broadcasts /
+      // screenings と同じ。オーナーの範囲定義、2027-01-02:
+      // 最初の放映・上映と配信中のものは含めず、期間経過後
+      // にテレビ局・映画館が投稿する再放送・再上映の告知を
+      // 集める）。
+      broadcasts: materials.filter(function (m) {
+        return ofMovie(m) && (hasType(m, "日本") || hasType(m, "news")) && /放送|放映/.test(m.title) && !/配信/.test(m.title) &&
+          !hasType(m, "特典") && !hasType(m, "前売券") && !hasType(m, "グッズ") && !hasType(m, "FanArt") && !hasType(m, "祝");
+      }).sort(byActualDateTitleAsc),
+      screenings: (function () {
+        var info = (D.workInfo || {})[key] || {};
+        var release = (info.rows || []).filter(function (r) { return r.label === "公開"; })[0];
+        var jm = release && release.jp ? /(\d{4})年(\d{1,2})月(\d{1,2})日/.exec(release.jp) : null;
+        var jpReleaseNum = jm ? Number(jm[1]) * 10000 + Number(jm[2]) * 100 + Number(jm[3]) : Infinity;
+        var pool = materials.filter(function (m) {
+          if (!ofMovie(m)) return false;
+          if (m.title.indexOf("上映") < 0) return false;
+          if (/先行上映|上映劇場のお知らせ|海外上映|配信/.test(m.title)) return false;
+          if (["特典", "前売券", "グッズ", "FanArt", "ポスター", "カウントダウン", "先行上映"].some(function (t) { return hasType(m, t); })) return false;
+          var n = postedNumOf(m.postedAt);
+          return n !== null && n > jpReleaseNum;
+        });
+        // チネチッタ LIVEZOUND の投稿は作品 Type を持たない
+        // が本文で両作の上映を告知しているため、両作に ID
+        // 指定で加える（本体 movieDataFor と同じ）。
+        var livezound = null;
+        for (var i = 0; i < materials.length; i++) {
+          if (materials[i].id === "local-x-cinecitta-livezound-20261211") { livezound = materials[i]; break; }
+        }
+        if (livezound && !pool.some(function (m) { return m.id === livezound.id; })) pool.push(livezound);
+        return pool.sort(byActualDateTitleAsc);
+      })(),
+      beijing: materials.filter(function (m) { return hasType(m, "北京首映") && ofMovie(m); }),
       // 概要の一番下に出す登場キャラクター（本体の
       // MovieCastSection と同じ: 登場がこの劇場版を指す
       // キャラクターを BType で並べる。オーナー指示、
@@ -5505,6 +5678,73 @@ return lo === hi? String(lo): lo + "-" + hi;
           '<td><a href="#/material/' + encodeURIComponent(m.id) +
           '" style="text-decoration:none;font-weight:500;color:var(--accent-ink)">' + esc(cleanXTitle(m.title)) + "</a></td></tr>";
       }).join("") + "</tbody></table></div></section>";
+  }
+  /* 本体の MaterialAnnouncementTable と同じ告知表（日付 /
+     タイトル / 投稿者）。放映/上映タブの放映履歴と
+     海外リリースで使う。actual=true のとき（放映/上映タブ
+     のみ）日付欄は投稿日ではなく実際の放映/上映日（期間が
+     あればそれ、無ければ投稿日）を出す（本体の actualDate
+     と同じ。オーナー指示、2027-01-02）。 */
+  function announcementTableHtml(items, actual) {
+    return '<div class="data-table-wrap"><table class="data-table"><thead><tr><th>日付</th><th>タイトル</th><th>投稿者</th></tr></thead><tbody>' +
+      items.map(function (m) {
+        return '<tr><td style="white-space:nowrap">' + esc(actual && m.period ? m.period : fmtDate(m.postedAt)) +
+          '</td><td><a href="#/material/' + encodeURIComponent(m.id) +
+          '" style="text-decoration:none;font-weight:500;color:var(--accent-ink)">' + esc(cleanXTitle(m.title)) +
+          '</a></td><td style="white-space:nowrap">' + esc(m.author || "") + "</td></tr>";
+      }).join("") + "</tbody></table></div>";
+  }
+  /* 本体の MovieBeijingPremiereSection と同じ北京首映の行。
+     本体は専用ビュー（北京首映の画像一覧）を開くが、静的版に
+     そのビューは無いため、告知投稿の資料ページへつなぐ
+     （静的版の既存の欠落と同じ扱い）。 */
+  function beijingPremiereSectionHtml(items) {
+    var main = items.filter(function (m) { return String(m.weiboUrl || "").endsWith("/PA7c0kXD9"); })[0];
+    if (!main) return "";
+    return '<section aria-label="北京首映"><h3 class="sec-h3">北京首映（<span aria-hidden="true">🇨🇳</span>中国）</h3>' +
+      '<div class="data-table-wrap" style="margin-top:8px"><table class="data-table"><thead><tr><th>画像</th><th>日付</th><th>場所</th></tr></thead><tbody>' +
+      "<tr><td>" + (main.imageUrl ? '<img class="road-img" src="' + esc(main.imageUrl) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">' : "") + "</td>" +
+      '<td style="white-space:nowrap">' + esc(fmtDate(main.period || main.postedAt)) + "</td>" +
+      '<td><a href="#/material/' + encodeURIComponent(main.id) +
+      '" style="text-decoration:none;font-weight:500;color:var(--accent-ink)">北京朝阳公园</a></td></tr>' +
+      "</tbody></table></div></section>";
+  }
+  /* 放映/上映タブの見出しアイコン（オーナー指示、2027-01-02:
+     放映履歴にはTV、上映履歴には映画（クラッパーボード）。
+     本体の lucide-react Tv / Clapperboard と同じパスデータ）。 */
+  var TV_SVG = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-4px;margin-right:6px;color:var(--accent)"><path d="m17 2-5 5-5-5"/><rect width="20" height="15" x="2" y="7" rx="2"/></svg>';
+  var FILM_SVG = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-4px;margin-right:6px;color:var(--accent)"><path d="m12.296 3.464 3.02 3.956"/><path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3z"/><path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="m6.18 5.276 3.1 3.899"/></svg>';
+  /* 本体の MovieScreeningsTab と同じ放映/上映タブ（劇場版）。
+     最初の放映・上映（公開・北京首映・先行上映/路演・海外
+     リリース）と配信は含めず、期間経過後の再放送・再上映の
+     告知投稿だけを集める（オーナーの範囲定義、2027-01-02）。 */
+  function movieScreeningsHtml(data) {
+    if (!data.broadcasts.length && !data.screenings.length) return '<p class="empty-note">放映・上映の記録はまだありません。</p>';
+    var h = '<div style="display:grid;gap:24px">';
+    if (data.broadcasts.length) {
+      h += '<section aria-label="放映履歴"><h3 class="sec-h3">' + TV_SVG + '放映履歴<span class="cnt">' + data.broadcasts.length +
+        '件</span></h3><div style="margin-top:8px">' + announcementTableHtml(data.broadcasts, true) + "</div></section>";
+    }
+    if (data.screenings.length) {
+      h += '<section aria-label="上映履歴"><h3 class="sec-h3">' + FILM_SVG + '上映履歴<span class="cnt">' + data.screenings.length +
+        '件</span></h3><div style="margin-top:8px">' + announcementTableHtml(data.screenings, true) + "</div></section>";
+    }
+    return h + "</div>";
+  }
+  /* 本体の TvScreeningsTab と同じ放映/上映タブ（TVアニメ版）。
+     最初の放映（2025-10-05 の再編集版・日本放送開始）と
+     配信は含めず、それ以降の放送告知だけを集める。現データ
+     では該当が無く、空の注記になる（本体と同じ）。 */
+  function tvScreeningsHtml() {
+    var pool = materials.filter(function (m) {
+      return hasType(m, "TVアニメ版") && (hasType(m, "日本") || hasType(m, "news")) && /放送|放映/.test(m.title) && !/配信/.test(m.title) &&
+        !hasType(m, "特典") && !hasType(m, "前売券") && !hasType(m, "グッズ") && !hasType(m, "FanArt") &&
+        (postedNumOf(m.postedAt) || 0) > 20251005;
+    }).sort(byActualDateTitleAsc);
+    if (!pool.length) return '<p class="empty-note">放映・上映の記録はまだありません。</p>';
+    return '<div style="display:grid;gap:24px"><section aria-label="放映履歴"><h3 class="sec-h3">' + TV_SVG +
+      '放映履歴<span class="cnt">' + pool.length + '件</span></h3><div style="margin-top:8px">' +
+      announcementTableHtml(pool, true) + "</div></section></div>";
   }
   function movieScriptHtml(info) {
     var script = info.script;
@@ -5623,7 +5863,7 @@ return lo === hi? String(lo): lo + "-" + hi;
         return '<img class="mtjj-img" src="' + esc(src) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onload="if(this.naturalWidth)this.style.width=Math.max(1,Math.round(this.naturalWidth/2))+\'px\'" onerror="this.remove()">';
       }).join("");
     } else h += '<p style="font-size:14px;color:var(--dim);margin:8px 0 0">画像は登録されていません。</p>';
-    h += '</figure><section style="min-width:0" aria-label="翻訳"><h4 class="sec-h3">翻訳</h4>';
+    h += '</figure><section style="min-width:0" aria-label="翻訳"><h4 class="sec-h3">' + esc(t("翻訳")) + '</h4>';
     if (m.translation) h += '<div class="mtjj-tr"><p>' + esc(m.translation) + "</p></div>";
     else h += '<p style="font-size:14px;color:var(--dim);margin:8px 0 0">翻訳は登録されていません。</p>';
     return h + "</section></div></div>";
@@ -5656,6 +5896,7 @@ return lo === hi? String(lo): lo + "-" + hi;
     var data = movieDataFor(key);
     var label2 = key === "movie1" ? "劇場版1" : "劇場版2";
     var tabs = [{ key: "gaiyo", label: "概要" }];
+    tabs.push({ key: "screenings", label: "放映/上映" });
     if (data.design.length || data.storyboard.length) tabs.push({ key: "design", label: "設計" });
     if (data.art.some(function (g) { return g.items.length; })) tabs.push({ key: "art", label: "絵" });
     if (key === "movie1") tabs.push({ key: "mtjj", label: "MTJJ" });
@@ -5669,6 +5910,7 @@ return lo === hi? String(lo): lo + "-" + hi;
       if (!tabs.some(function (t) { return t.key === cur; })) cur = "gaiyo";
       var html = sectionTitlePlain(label2) + subTabsHtml(tabs, cur) + '<div style="margin-top:14px">';
       if (cur === "gaiyo") html += movieOverviewHtml(data);
+      else if (cur === "screenings") html += movieScreeningsHtml(data);
       else if (cur === "design") {
         html += '<div style="display:grid;gap:24px">' +
           (data.design.length ? '<section aria-label="' + (key === "movie1" ? "罗小黑战记设计手稿" : "罗小黑战记2设计稿") + '"><h3 class="sec-h3">' +
@@ -6841,7 +7083,7 @@ return lo === hi? String(lo): lo + "-" + hi;
     return terms.map(function (t) {
       var appearance = termAppearanceHtml(t.term);
       return "<tr><th class=\"wname\"><span class=\"block600\">" + esc(t.term) + "</span>" +
-        '<span class="blockdim">' + esc(termJp[t.term] || "—") + "</span></th>" +
+        (termJp[t.term] !== t.term ? '<span class="blockdim">' + esc(termJp[t.term] || "—") + "</span>" : "") + "</th>" +
         '<td class="nowrap dim"><span class="pyline">' + esc(termPy[t.term] || "") + speakBtn(t.term) + "</span></td>" +
         '<td class="minw">' + (t.defs || []).map(function (d) { return "<p>" + esc(d) + "</p>"; }).join("") +
         appearance + "</td></tr>";
@@ -6884,9 +7126,19 @@ return lo === hi? String(lo): lo + "-" + hi;
     }
     return undefined;
   }
-  function jpNameOf(name) {
+  /* 日本語名の下段（本体の jpNameLine と同じ。owner spec,
+     2027-01-02: 固有名詞は簡体中文と日本語が全く同じ場合は
+     簡体中文のみ表示する）: identical JP form → the sub-line
+     is dropped (a registered Japanese reading still shows);
+     no JP name on record → the "—" placeholder stays. */
+  function jpNameLineHtml(name) {
     var c = charOfName(name);
-    return c ? maskHiddenNames(c.nameJp || c.jpYomi || "") : "";
+    var shown = String(name || "").split("/").map(function (s) { return s.trim(); });
+    var identical = !!(c && c.nameJp && (c.nameJp === charDisplayName(c) || shown.indexOf(c.nameJp) >= 0));
+    if (identical) {
+      return c.jpYomi ? '<span class="blockdim">' + esc(c.jpYomi) + "</span>" : "";
+    }
+    return '<span class="blockdim">' + esc(c ? maskHiddenNames(c.nameJp || c.jpYomi || "") || "—" : "—") + "</span>";
   }
   var OUTSIDE_TREASURE_CATEGORY = D.worldOutsideTreasureCategory || "天星閣の宗門防衛法宝（天星阁护宗法宝）";
   /* 法宝カテゴリ（本体の treasureCategoryBlock と同じ:
@@ -7041,7 +7293,7 @@ return lo === hi? String(lo): lo + "-" + hi;
             '<span class="blockdim">' + esc(hallJp[h.name] ? hallJp[h.name] + "会館" : "—") + "</span></th>" +
             '<td class="nowrap dim"><span class="pyline">' + esc(hallPy[h.name] || "") + speakBtn(h.name + "会馆") + "</span></td>" +
             '<td class="nowrap">' + (h.head
-              ? '<span class="block">' + nameChipHtml(h.head) + '</span><span class="blockdim">' + esc(jpNameOf(h.head) || "—") + "</span>"
+              ? '<span class="block">' + nameChipHtml(h.head) + "</span>" + jpNameLineHtml(h.head)
               : '<span class="dim">—</span>') + "</td>" +
             '<td class="minw">' + (desc ? esc(desc) : (hallApp ? "" : '<span class="dim">—</span>')) + hallApp + "</td></tr>";
         }).join("")));
@@ -7054,7 +7306,7 @@ return lo === hi? String(lo): lo + "-" + hi;
         var parts = splitLabel(p.label);
         var headCells = function (span) {
           return '<th rowspan="' + span + '" class="wname"><span class="block600">' + esc(parts.cn) + "</span>" +
-            '<span class="blockdim">' + esc(parts.jp || "—") + "</span></th>" +
+            (parts.jp !== parts.cn ? '<span class="blockdim">' + esc(parts.jp || "—") + "</span>" : "") + "</th>" +
             '<td rowspan="' + span + '" class="nowrap dim"><span class="pyline">' + esc(posPy[p.label] || "") + speakBtn(parts.cn) + "</span></td>";
         };
         if (p.kind === "text") {
@@ -7073,7 +7325,7 @@ return lo === hi? String(lo): lo + "-" + hi;
           if (isOpen) {
             people.forEach(function (person) {
               rowsHtml += '<tr><td class="nowrap"><span class="block">' + nameListHtml([person.name]) + "</span>" +
-                '<span class="blockdim">' + esc(jpNameOf(person.name) || "—") + "</span></td>" +
+                jpNameLineHtml(person.name) + "</td>" +
                 "<td>" + esc(person.note || "") + "</td></tr>";
             });
           }
@@ -7085,7 +7337,7 @@ return lo === hi? String(lo): lo + "-" + hi;
             '<td class="nowrap"><span class="block"><button type="button" class="person-btn" data-person="' + esc(person.name) +
             '" data-poscn="' + esc(parts.cn) + '" data-posjp="' + esc(parts.jp) + '" data-note="' + esc(noteText) +
             '" aria-label="' + esc(person.name) + 'の情報をポップアップで表示">' + esc(person.name) + "</button></span>" +
-            '<span class="blockdim">' + esc(jpNameOf(person.name) || "—") + "</span></td>" +
+            jpNameLineHtml(person.name) + "</td>" +
             "<td>" + esc(noteText) + "</td></tr>";
         });
       });
@@ -7143,7 +7395,7 @@ return lo === hi? String(lo): lo + "-" + hi;
     };
     if (c) {
       row("ピンイン", c.pinyin);
-      row("日本名", maskHiddenNames(c.nameJp || c.jpYomi || ""));
+      row("日本名", maskHiddenNames(c.nameJp && c.nameJp !== charDisplayName(c) ? c.nameJp : c.jpYomi || ""));
       if (c.species && c.species.length) row("種族", c.species.join("、"));
       row("所属", c.affiliation);
       row("系・霊属性", [c.kei, c.rei].filter(Boolean).join(" / "));
@@ -7262,7 +7514,7 @@ return lo === hi? String(lo): lo + "-" + hi;
   function termNameLineHtml(term, large) {
     var termJp = D.worldTermJp || {}, termPy = D.worldTermPinyin || {};
     return '<span class="' + (large ? "term-name-lg" : "term-name") + '">' + esc(term) + "</span>" +
-      '<span style="font-size:14px;color:var(--dim)">' + esc(termJp[term] || "") + "</span>" +
+      (termJp[term] && termJp[term] !== term ? '<span style="font-size:14px;color:var(--dim)">' + esc(termJp[term]) + "</span>" : "") +
       '<span class="pyline" style="font-size:14px;color:var(--dim)">' + esc(termPy[term] || "") + speakBtn(term) + "</span>";
   }
   function termLeadHtml(term) {
@@ -7554,7 +7806,7 @@ return lo === hi? String(lo): lo + "-" + hi;
     var items = links.filter(function (l) { return !!l.url; });
     if (!items.length) return "";
     return '<span class="sns-row">' + items.map(function (l) {
-      var glyph = l.icon || brandIconForUrl(l.url);
+      var glyph = brandIconForUrl(l.url);
       return '<a class="sns-link" href="' + esc(l.url) + '" target="_blank" rel="noreferrer" title="' +
         esc(l.label) + '" aria-label="' + esc(l.label) + '">' + brandGlyphSvg(glyph, 14) + "</a>";
     }).join("") + "</span>";
@@ -8201,7 +8453,7 @@ return lo === hi? String(lo): lo + "-" + hi;
         "<td>" + (r.qJp ? esc(r.qJp) : "—") + "</td>" +
         "<td>" + (r.aJp ? esc(r.aJp) : "—") + "</td></tr>";
       h += '<tr class="lf-qa-orig" data-lf-qa-orig="' + esc(r.key) + '" hidden><td colspan="3">' +
-        '<p class="lf-label">原文</p>' +
+        '<p class="lf-label">' + esc(t("原文")) + '</p>' +
         (r.qOrig ? '<p class="lf-qa-text"><span class="lf-qa-who">Q' + (r.asker ? "（" + esc(r.asker) + "）" : "") + "：</span>" + esc(r.qOrig) + "</p>" : "") +
         (r.aOrig ? '<p class="lf-qa-text"><span class="lf-qa-who">A' + (r.answerer ? "（" + esc(r.answerer) + "）" : "") + "：</span>" + esc(r.aOrig) + "</p>" : "") +
         (!r.qOrig && !r.aOrig ? '<p class="lf-qa-text" style="color:var(--dim)">原文は登録されていません。</p>' : "") +
@@ -8252,8 +8504,8 @@ return lo === hi? String(lo): lo + "-" + hi;
   function bilingualBoxesHtml(original, translation) {
     if (!original && !translation) return "";
     var h = '<div class="tp-boxes' + (original && translation ? " two" : "") + '" style="margin-top:20px">';
-    if (original) h += '<div class="white-box tp-box"><h3 class="lf-label">原文</h3>' + materialTextHtml(original) + "</div>";
-    if (translation) h += '<div class="white-box tp-box"><h3 class="lf-label">翻訳</h3>' + materialTextHtml(translation) + "</div>";
+    if (original) h += '<div class="white-box tp-box"><h3 class="lf-label">' + esc(t("原文")) + '</h3>' + materialTextHtml(original) + "</div>";
+    if (translation) h += '<div class="white-box tp-box"><h3 class="lf-label">' + esc(t("翻訳")) + '</h3>' + materialTextHtml(translation) + "</div>";
     return h + "</div>";
   }
   function mtjjLongformMaterialHtml(m) {
@@ -8264,9 +8516,14 @@ return lo === hi? String(lo): lo + "-" + hi;
     var first = gatedImageUrl(m);
     if (first) imgs.push(first);
     (m.extraImages || []).forEach(function (src) { imgs.push(src); });
-    imgs.forEach(function (src) {
-      h += '<img class="lf-img" src="' + esc(src) + '" alt="' + esc(title) + '" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">';
-    });
+    if (imgs.length) {
+      /* 画像は小さく（詳細ペイン幅の1/3、横並び）。本体
+         MtjjLongformMaterialDetail と同じオーナー仕様、
+         2027-01-02。 */
+      h += '<div class="lf-imgs">' + imgs.map(function (src) {
+        return '<img class="lf-img" data-zoom src="' + esc(src) + '" alt="' + esc(title) + '" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">';
+      }).join("") + "</div>";
+    }
     h += bilingualBoxesHtml(m.textNote, m.translation);
     return h + "</section>";
   }
@@ -8467,10 +8724,21 @@ return lo === hi? String(lo): lo + "-" + hi;
         works: worksHtml + authorsHtml,
         posts: infoHtml + fanartHtml + postsHtml
       };
-      html += '<div class="mtjj-tabs" role="tablist" aria-label="MTJJページ切り替え">' +
-        [["works", "参加作品"], ["longform", "長文"], ["posts", "投稿"]].map(function (t, i) {
-          return '<button type="button" role="tab" data-stafftab="' + t[0] + '" aria-selected="' + (i === 0 ? "true" : "false") + '">' + t[1] + "</button>";
-        }).join("") + '</div><div id="staff-tab-body">' + tabBodies.works + "</div>";
+      /* タブの見た目は作品ページのページ切り替えバーと
+         同じ seg-bar（本体の SubTabBar 統一に合わせる。
+         オーナー指示、2027-01-02）。 */
+      html += '<div style="margin-top:20px">' +
+        segBar(
+          [
+            { key: "works", label: "参加作品" },
+            { key: "longform", label: "長文" },
+            { key: "posts", label: "投稿" }
+          ],
+          "works",
+          "MTJJページ切り替え",
+          "data-stafftab"
+        ) +
+        '</div><div id="staff-tab-body">' + tabBodies.works + "</div>";
       app.innerHTML = html;
       fixImages(app);
       var bodyEl = app.querySelector("#staff-tab-body");
@@ -8481,19 +8749,13 @@ return lo === hi? String(lo): lo + "-" + hi;
         fixImages(bodyEl);
         bindMtjjLongform(bodyEl, lfState, drawLongform);
       };
-      app.querySelectorAll("[data-stafftab]").forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          app.querySelectorAll("[data-stafftab]").forEach(function (b) {
-            b.setAttribute("aria-selected", String(b === btn));
-          });
-          if (!bodyEl) return;
-          var key = btn.getAttribute("data-stafftab");
-          if (key === "longform") drawLongform();
-          else {
-            bodyEl.innerHTML = tabBodies[key] || "";
-            fixImages(bodyEl);
-          }
-        });
+      bindSegBar(app, "data-stafftab", function (key) {
+        if (!bodyEl) return;
+        if (key === "longform") drawLongform();
+        else {
+          bodyEl.innerHTML = tabBodies[key] || "";
+          fixImages(bodyEl);
+        }
       });
       return;
     }
@@ -8501,11 +8763,37 @@ return lo === hi? String(lo): lo + "-" + hi;
     app.innerHTML = html;
     fixImages(app);
   }
+  /* 画像の拡大表示（本体の ImageLightbox と同じ。オーナー
+     仕様、2027-01-02）: data-zoom の画像をクリックすると
+     オーバーレイで大きく表示し、オーバーレイのクリックか
+     Escape で閉じる。 */
+  function openLightbox(src, alt) {
+    closeLightbox();
+    var ov = document.createElement("div");
+    ov.className = "lb-overlay";
+    ov.id = "lb-overlay";
+    ov.setAttribute("role", "dialog");
+    ov.setAttribute("aria-modal", "true");
+    ov.setAttribute("aria-label", alt || "");
+    ov.innerHTML = '<div class="lb-box"><div class="lb-head"><button type="button" class="lb-close">閉じる</button></div>' +
+      '<img class="lb-img" src="' + esc(src) + '" alt="' + esc(alt || "") + '" referrerpolicy="no-referrer"></div>';
+    document.body.appendChild(ov);
+  }
+  function closeLightbox() {
+    var ov = document.getElementById("lb-overlay");
+    if (ov) ov.remove();
+  }
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") closeLightbox();
+  });
   /* 情報表の詳細ポップアップ（本体の TextPostPopup 相当）。
      クリックは委譲で受ける */
   document.addEventListener("click", function (e) {
     var t = e.target;
     if (!t || !t.closest) return;
+    if (t.closest && t.closest("#lb-overlay")) { closeLightbox(); return; }
+    var zi = t.closest("[data-zoom]");
+    if (zi) { openLightbox(zi.getAttribute("src"), zi.getAttribute("alt")); return; }
     var fu = t.closest("[data-followup-open]");
     if (fu) {
       e.preventDefault();
@@ -8583,7 +8871,7 @@ return lo === hi? String(lo): lo + "-" + hi;
         esc(displayName) + 'のメインページを新しいタブで開く">' + avatar + "</a>"
       : avatar;
     var iconsHtml = ownLinks.map(function (l) {
-      var glyph = l.icon || brandIconForUrl(l.url);
+      var glyph = brandIconForUrl(l.url);
       return '<a class="acct2-ic" href="' + esc(l.url) + '" target="_blank" rel="noreferrer" aria-label="' +
         esc(displayName) + "の" + esc(l.label) + 'を新しいタブで開く" title="' + esc(l.label) + '">' +
         brandGlyphSvg(glyph, 14) + "</a>";
@@ -8921,7 +9209,8 @@ return lo === hi? String(lo): lo + "-" + hi;
      （Game ページにも Books ページにも付く）。 */
   var GB_ICONS = {
     game: '<line x1="6" x2="10" y1="11" y2="11"/><line x1="8" x2="8" y1="9" y2="13"/><line x1="15" x2="15.01" y1="12" y2="12"/><line x1="18" x2="18.01" y1="10" y2="10"/><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59l-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258A4 4 0 0 0 17.32 5"/>',
-    books: '<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>'
+    books: '<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>',
+    interviews: '<path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/>'
   };
   function gameBooksTabsHtml(current) {
     var tab = function (key, label, href) {
@@ -8931,7 +9220,37 @@ return lo === hi? String(lo): lo + "-" + hi;
         GB_ICONS[key] + "</svg>" + label + "</a>";
     };
     return '<div class="gb-tabs" role="tablist" aria-label="Game/Booksページ切り替え">' +
-      tab("game", "Game", "#/game") + tab("books", "Books", "#/books") + "</div>";
+      tab("game", "Game", "#/game") + tab("books", "Books", "#/books") +
+      tab("interviews", "インタビュー", "#/interviews") + "</div>";
+  }
+  /* インタビュー（本体の InterviewsView を移植、2027-01-02）:
+     Type「インタビュー」の資料（インタビュー・交流会・座談会
+     など）を新しい順に 画像・日付・タイトル・投稿者 の表で
+     一覧し、行は各資料の詳細ページへリンクする。 */
+  function renderInterviews(app) {
+    var html = topBack() + gameBooksTabsHtml("interviews") +
+      sectionTitle("インタビュー（インタビュー・交流会など）");
+    var rows = materials.filter(function (m) {
+      return m.types.indexOf("インタビュー") >= 0 && !m.commentLinked;
+    });
+    if (!rows.length) {
+      app.innerHTML = html + '<p class="empty-note">インタビューはまだ登録がありません。</p>';
+      return;
+    }
+    html += '<div class="books-wrap"><table class="tbl books-table" aria-label="インタビュー一覧"><thead><tr>' +
+      '<th scope="col">画像</th><th scope="col">日付</th><th scope="col">タイトル</th><th scope="col">投稿者</th>' +
+      "</tr></thead><tbody>";
+    rows.forEach(function (m) {
+      var title = cleanXTitle(m.title);
+      html += '<tr><td>' + imgTag(gatedImageUrl(m), title, "book-cover", "book-cover-glyph") + "</td>" +
+        '<td class="book-date">' + esc(fmtDate(m.postedAt)) + "</td>" +
+        '<th scope="row" class="book-title"><a href="#/material/' + encodeURIComponent(m.id) + '">' +
+        esc(title) + "</a></th>" +
+        "<td>" + esc(m.author || "") + "</td></tr>";
+    });
+    html += "</tbody></table></div>";
+    app.innerHTML = html;
+    fixImages(app);
   }
   function renderGame(app) {
     var html = topBack() + gameBooksTabsHtml("game") + sectionTitle("Game（コラボしたゲーム）");
@@ -10658,7 +10977,7 @@ var primary = parts[0] || c.name;
 return '<li><button type="button" class="htl-sug" data-sug="' + esc(c.id) + '" aria-label="' + esc(primary) + 'でTimeLineを絞り込む">' +
 imgTag(c.imageUrl, primary, "htl-sug-face", "htl-sug-face htl-sug-glyph") +
 '<span style="min-width:0"><span class="htl-sug-name">' + esc(primary) +
-(c.nameJp? '<span class="htl-sug-jp">' + esc(maskHiddenNames(c.nameJp)) + "</span>": "") + "</span>" +
+(c.nameJp && c.nameJp !== primary ? '<span class="htl-sug-jp">' + esc(maskHiddenNames(c.nameJp)) + "</span>" : "") + "</span>" +
 (parts.length > 1? '<span class="htl-sug-alias">' + esc(maskHiddenNames(parts.slice(1).join("、"))) + "</span>": "") +
 "</span></button></li>";
 }).join("");
@@ -11141,7 +11460,7 @@ drawAll();
       '<tr><th scope="row">掲載日</th><td>2024年6月26日</td></tr>' +
       '<tr><th scope="row">リンク</th><td><a href="https://weibo.com/7625966714/OkONuA7mB" target="_blank" rel="noopener" aria-label="Weiboで元投稿を新しいタブで開く" style="display:inline-flex;color:var(--accent-ink)">' + externalLinkSvg() + "</a></td></tr>" +
       "</tbody></table></div>";
-    html += '<div class="enj-pair-head" aria-hidden="true"><h3>原文</h3><h3>翻訳</h3></div>';
+    html += '<div class="enj-pair-head" aria-hidden="true"><h3>' + esc(t("原文")) + '</h3><h3>' + esc(t("翻訳")) + '</h3></div>';
     html += '<section aria-label="原文と翻訳"><div class="white-box enj-pairs">' +
       ENJYOU_WEIBO_TRANSLATION.map(function (tr, i) {
         var o = ENJYOU_WEIBO_ORIGINAL[i] || "";
@@ -11289,7 +11608,7 @@ drawAll();
          リンクになっていて、本体のアイコンのみ表示と違った） */
       '<tr><th scope="row">リンク</th><td><a href="' + ENJYOU_TENCENT_URL + '" target="_blank" rel="noopener" aria-label="腾讯新闻で元記事を新しいタブで開く" style="display:inline-flex;color:var(--accent-ink)">' + externalLinkSvg() + "</a></td></tr>" +
       "</tbody></table></div>";
-    html += '<div class="enj-pair-head" aria-hidden="true"><h3>原文</h3><h3>翻訳</h3></div>';
+    html += '<div class="enj-pair-head" aria-hidden="true"><h3>' + esc(t("原文")) + '</h3><h3>' + esc(t("翻訳")) + '</h3></div>';
     html += '<section aria-label="原文と翻訳"><div class="white-box enj-pairs">' +
       ENJYOU_TENCENT_TRANSLATION.map(function (b, i) {
         var o = ENJYOU_TENCENT_ORIGINAL[i] || { k: "p", t: "" };
@@ -11375,7 +11694,7 @@ drawAll();
         }).join("");
       } else {
         html = characters.slice(0, 60).map(function (c) {
-          return '<a class="pop-item" href="#/character/' + encodeURIComponent(c.id) + '">' + esc(maskHiddenNames(charDisplayName(c))) + (c.nameJp ? "（" + esc(maskHiddenNames(c.nameJp)) + "）" : "") + "</a>";
+          return '<a class="pop-item" href="#/character/' + encodeURIComponent(c.id) + '">' + esc(maskHiddenNames(charDisplayName(c))) + (c.nameJp && c.nameJp !== charDisplayName(c) ? "（" + esc(maskHiddenNames(c.nameJp)) + "）" : "") + "</a>";
         }).join("");
       }
       popup.innerHTML = html || '<p class="sub-note">項目がありません。</p>';
@@ -11467,6 +11786,7 @@ drawAll();
       case "zaonie": renderZaonie(app, id); break;
       case "game": if (id) renderGameDetail(app, id); else renderGame(app); break;
       case "books": renderBooks(app); break;
+      case "interviews": renderInterviews(app); break;
       case "episodes": renderContent(app, new URLSearchParams("tab=tv")); break;
       case "goods": renderGoods(app, params); break;
       case "events": renderEvents(app); break;
@@ -11486,7 +11806,7 @@ drawAll();
     }
   }
   window.addEventListener("hashchange", route);
-  function init() { initHeaderSearch(); initExportedAt(); route(); }
+  function init() { initHeaderSearch(); initExportedAt(); initLangSwitcher(); applyChromeLang(); route(); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
 })();
