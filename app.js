@@ -3022,9 +3022,10 @@ return lo === hi? String(lo): lo + "-" + hi;
       h += '<div class="seg-bar" role="group" aria-label="キャラクター詳細タブ">' + tabs.map(function (t, i) {
         return '<button type="button" data-chartab="' + t.id + '" aria-pressed="' + (i === 0 ? "true" : "false") + '">' + esc(t.label) + "</button>";
       }).join("") + '</div><div id="char-tab-body">' + tabs[0].body + "</div>";
-    } else {
-      h += sectionTitle("公式資料") + '<p class="empty-note">このキャラクターに紐づく資料はまだ登録されていません。</p>';
     }
+    /* データが無い場合は表示しない (owner request, 2027-01-02,
+       matching the main app): no tabs means no 公式資料 heading
+       and no empty-state note. */
     app.innerHTML = h;
     fixImages(app);
     bindToggles(app);
@@ -5301,6 +5302,27 @@ return lo === hi? String(lo): lo + "-" + hi;
     var d = m.postedAt || "";
     return d >= "2019-08-01" && d <= "2021-12-31";
   }
+  /* 本体の charaAppearsInMovie と同じ判定: キャラクターの
+     登場の各パートがこの劇場版を指すか（劇場版2 / 剧场版2 は
+     2のみ、2の付かない劇場版 / 剧场版 は1）。 */
+  function charaAppearsInMovie(c, which) {
+    var hit = false;
+    (c.appearances || []).forEach(function (a) {
+      String(a).split(/[\n・、,，/\s]+/).forEach(function (part) {
+        var p = part.trim();
+        if (!p) return;
+        if (which === "m2") {
+          if (p.indexOf("劇場版2") >= 0 || p.indexOf("剧场版2") >= 0) hit = true;
+        } else if (
+          (p.indexOf("劇場版") >= 0 || p.indexOf("剧场版") >= 0) &&
+          p.indexOf("劇場版2") < 0 && p.indexOf("剧场版2") < 0
+        ) {
+          hit = true;
+        }
+      });
+    });
+    return hit;
+  }
   function movieDataFor(key) {
     var typeLabel = key === "movie1" ? "劇場版1" : "劇場版2";
     var which = key === "movie1" ? "m1" : "m2";
@@ -5368,7 +5390,12 @@ return lo === hi? String(lo): lo + "-" + hi;
       // 表示する（本体 ContentView と同じ。ofMovie が劇場版1
       // 側への混入を防ぐ）。
       koneta: materials.filter(function (m) { return (hasType(m, "小ネタ") || m.id === "27bd5589-0035-8051-9c9c-cee380ac22f7") && ofMovie(m); }),
-      fanart: materials.filter(function (m) { return hasType(m, "FanArt") && ofMovie(m); })
+      fanart: materials.filter(function (m) { return hasType(m, "FanArt") && ofMovie(m); }),
+      // 概要の一番下に出す登場キャラクター（本体の
+      // MovieCastSection と同じ: 登場がこの劇場版を指す
+      // キャラクターを BType で並べる。オーナー指示、
+      // 2027-01-02）。
+      cast: characters.filter(function (c) { return charaAppearsInMovie(c, which); })
     };
   }
   function movieReleaseTableHtml(info) {
@@ -5536,6 +5563,13 @@ return lo === hi? String(lo): lo + "-" + hi;
     if (info && info.script) {
       h += '<section aria-label="原文"><button type="button" class="orig-btn" data-orig aria-expanded="false">原文</button>' +
         '<div data-orig-body hidden style="margin-top:16px">' + movieScriptHtml(info) + "</div></section>";
+    }
+    // 登場キャラクターは概要の一番下（本体と同じ、オーナー
+    // 指示 2027-01-02）。登場するキャラクターが無ければ
+    // 見出しごと出さない。
+    if (data.cast && data.cast.length) {
+      h += '<section aria-label="登場キャラクター"><h3 class="sec-h3">登場キャラクター<span class="cnt">' + data.cast.length +
+        '人</span></h3><div class="chara-grid" style="margin-top:8px">' + data.cast.map(charaTile).join("") + "</div></section>";
     }
     return h + "</div>";
   }
@@ -8102,7 +8136,10 @@ return lo === hi? String(lo): lo + "-" + hi;
      の2枠は「映画後」の発表形式（mtjjTabHtml。2019-09-15 の
      中身はオーナー指示で 2019-11-06 と同じ映画後）、
      长图回应「众生之门篇」は参照日 2021-04-25 の枠、
-     学前篇Q&A と《造孽あ集》①・②・③は Q&A セッション表。
+     学前篇Q&A と《造孽あ集》①・②・③・④は Q&A セッション表
+     （④はオーナー指示、2027-01-02「《造孽あ集》④も長文に
+     する」で追加。同日、長文タブに載る資料は Type に
+     「長文」を持つことも定められた）。
      テキストの分割は本体 parseZaonieQaText と同じ規則で、
      書き出しデータの全文テキストから行う（サーバー導出は
      追加しない）。 */
@@ -8248,7 +8285,7 @@ return lo === hi? String(lo): lo + "-" + hi;
     var xueqian = byIdL["local-mtjj-qa-xueqian-2026"];
     if (xueqian && xueqian.postedAt)
       entries.push({ key: xueqian.id, date: xueqian.postedAt, kind: "xueqian", m: xueqian });
-    [1, 2, 3].forEach(function (n) {
+    [1, 2, 3, 4].forEach(function (n) {
       var anchor = null;
       posts.forEach(function (m) {
         if (!anchor && m.id.indexOf("local-mtjj-qa-zaonie" + n + "-") === 0) anchor = m;
