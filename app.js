@@ -3934,7 +3934,7 @@ return lo === hi? String(lo): lo + "-" + hi;
     if (fixImgs.length) {
       html += '<section class="detail-section" aria-label="修正箇所"><h2>修正箇所<span class="fix-count">' + fixImgs.length + '件</span></h2><div class="fix-imgs">' +
         fixImgs.map(function (src, i) {
-          return '<figure class="fix-fig"><img src="' + esc(src) + '" alt="第' + n + '話の修正箇所（中国版と日本版の比較）' + (i + 1) + '枚目" loading="lazy" referrerpolicy="no-referrer"></figure>';
+          return '<figure class="fix-fig"><img data-zoom src="' + esc(src) + '" alt="第' + n + '話の修正箇所（中国版と日本版の比較）' + (i + 1) + '枚目" loading="lazy" referrerpolicy="no-referrer"></figure>';
         }).join("") + "</div></section>";
     }
     /* リポスト・コメント（サーバー導出 episodeReposts を読む。
@@ -4412,7 +4412,7 @@ return lo === hi? String(lo): lo + "-" + hi;
     if (fixImgs.length) {
       html += '<section aria-label="修正箇所"><h3 class="group-title">修正箇所<span class="fix-count">' + fixImgs.length + '件</span></h3><div class="fix-imgs">' +
         fixImgs.map(function (src, i) {
-          return '<figure class="fix-fig"><img src="' + esc(src) + '" alt="第' + epNo + '話の修正箇所（中国版と日本版の比較）' + (i + 1) + '枚目" loading="lazy" referrerpolicy="no-referrer"></figure>';
+          return '<figure class="fix-fig"><img data-zoom src="' + esc(src) + '" alt="第' + epNo + '話の修正箇所（中国版と日本版の比較）' + (i + 1) + '枚目" loading="lazy" referrerpolicy="no-referrer"></figure>';
         }).join("") + "</div></section>";
     }
     /* 出典リンクは上のプロフィール表のアイコン行のみ（本体仕様）。
@@ -4740,16 +4740,26 @@ return lo === hi? String(lo): lo + "-" + hi;
     var specText = function (d) {
       return [d.spec, d.label ? "発売元：" + d.label : ""].filter(Boolean).join("／");
     };
+    /* 封面画像（ジャケット）: 本体の DiscRegionTable と同じく、
+       版のジャケット（書き出し時にコピーされる
+       assets/disc-jackets/<key>.jpg）を左端に出し、確認できた
+       ジャケットが無い版はラベルタイルにする（オーナー指摘、
+       2027-01-02: 静的版で円盤情報の画像が非表示だった）。 */
+    var jacketHtml = function (d, cls) {
+      return d.jacket
+        ? '<img class="' + cls + '" src="assets/disc-jackets/' + esc(d.jacket) + '.jpg" alt="' + esc(d.edition) + '" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">'
+        : '<span class="' + cls + ' disc-jacket-glyph" role="img" aria-label="' + esc(d.edition) + '">' + esc(glyphChar(d.edition)) + "</span>";
+    };
     var blocks = '<div class="disc-blocks">' + discs.map(function (d) {
-      return '<div class="disc-block"><p class="disc-ed">' + esc(d.edition) + "</p>" +
+      return '<div class="disc-block">' + jacketHtml(d, "disc-jacket-sm") + '<div class="disc-block-main"><p class="disc-ed">' + esc(d.edition) + "</p>" +
         '<dl class="disc-dl"><dt>発売日</dt><dd>' + esc(d.release) + "</dd>" +
         (d.price ? "<dt>価格</dt><dd>" + esc(d.price) + "</dd>" : "") + "</dl>" +
-        (specText(d) ? '<p class="disc-spec">' + esc(specText(d)) + "</p>" : "") + "</div>";
+        (specText(d) ? '<p class="disc-spec">' + esc(specText(d)) + "</p>" : "") + "</div></div>";
     }).join("") + "</div>";
-    var table = '<div class="disc-tblwrap"><table class="data-table"><thead><tr><th>' + esc(firstCol) +
+    var table = '<div class="disc-tblwrap"><table class="data-table"><thead><tr><th>封面画像</th><th>' + esc(firstCol) +
       "</th><th>発売日</th><th>価格</th><th>仕様</th></tr></thead><tbody>" +
       discs.map(function (d) {
-        return '<tr><td style="font-weight:500">' + esc(d.edition) + '</td><td style="white-space:nowrap">' +
+        return '<tr><td>' + jacketHtml(d, "disc-jacket") + '</td><td style="font-weight:500">' + esc(d.edition) + '</td><td style="white-space:nowrap">' +
           esc(d.release) + '</td><td style="white-space:nowrap">' + esc(d.price || "") +
           '</td><td style="color:var(--dim)">' + esc(specText(d)) + "</td></tr>";
       }).join("") + "</tbody></table></div>";

@@ -1,194 +1,194 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="905" height="368" viewBox="0 0 905 368" role="img" aria-label="キャラクター身長グラフ">
+<svg xmlns="http://www.w3.org/2000/svg" width="1267" height="408" viewBox="0 0 1267 408" role="img" aria-label="キャラクター身長グラフ">
 <title>キャラクター身長グラフ（最も高いのは大须の198cm）</title>
-<rect x="0" y="0" width="905" height="368" fill="#ffffff"/>
-<line x1="44" y1="264" x2="899" y2="264" stroke="#c3dcee" stroke-width="1"/>
-<text x="38" y="267" textAnchor="end" fontSize="8.5" fill="#5d7488">0cm</text>
-<line x1="44" y1="206.5" x2="899" y2="206.5" stroke="#c3dcee" stroke-width="1"/>
-<text x="38" y="209.5" textAnchor="end" fontSize="8.5" fill="#5d7488">50cm</text>
-<line x1="44" y1="149" x2="899" y2="149" stroke="#c3dcee" stroke-width="1"/>
-<text x="38" y="152" textAnchor="end" fontSize="8.5" fill="#5d7488">100cm</text>
-<line x1="44" y1="91.5" x2="899" y2="91.5" stroke="#c3dcee" stroke-width="1"/>
-<text x="38" y="94.5" textAnchor="end" fontSize="8.5" fill="#5d7488">150cm</text>
-<line x1="44" y1="34" x2="899" y2="34" stroke="#c3dcee" stroke-width="1"/>
-<text x="38" y="37" textAnchor="end" fontSize="8.5" fill="#5d7488">200cm</text>
-<rect x="48" y="36.30000000000001" width="11" height="227.7" rx="2" fill="#2568a8"><title>大须 198cm</title></rect>
-<clipPath id="hface-0"><circle cx="53.5" cy="26.30000000000001" r="7"/></clipPath><image href="assets/img/fd07f8f81de51b7a2622a3776ceba59bbfa5c818995e08441678bf87fde624b3.webp" x="46.5" y="19.30000000000001" width="14" height="14" preserveAspectRatio="xMidYMid slice" clip-path="url(#hface-0)"/><circle cx="53.5" cy="26.30000000000001" r="7" fill="none" stroke="#c3dcee"/>
-<text x="53.5" y="16.30000000000001" textAnchor="middle" fontSize="8" fill="#5d7488">198</text>
-<text x="53.5" y="264" fontSize="8" fill="#5d7488" textAnchor="middle"><tspan x="53.5" dy="11">大</tspan><tspan x="53.5" dy="9">须</tspan></text>
-<rect x="67" y="36.30000000000001" width="11" height="227.7" rx="2" fill="#2568a8"><title>兆岳 198cm</title></rect>
-<clipPath id="hface-1"><circle cx="72.5" cy="26.30000000000001" r="7"/></clipPath><image href="assets/img/2a64b2799f350f4b8bc51858f834004045ed4f44f5d95aae88591ade094b73e7.webp" x="65.5" y="19.30000000000001" width="14" height="14" preserveAspectRatio="xMidYMid slice" clip-path="url(#hface-1)"/><circle cx="72.5" cy="26.30000000000001" r="7" fill="none" stroke="#c3dcee"/>
-<text x="72.5" y="16.30000000000001" textAnchor="middle" fontSize="8" fill="#5d7488">198</text>
-<text x="72.5" y="264" fontSize="8" fill="#5d7488" textAnchor="middle"><tspan x="72.5" dy="11">兆</tspan><tspan x="72.5" dy="9">岳</tspan></text>
-<rect x="86" y="47.80000000000001" width="11" height="216.2" rx="2" fill="#2568a8"><title>叶子 188cm</title></rect>
-<clipPath id="hface-2"><circle cx="91.5" cy="37.80000000000001" r="7"/></clipPath><image href="assets/img/ec82cccc16633f0eb4e54f94ea48e779081c52ad7a0a3453f49b3f01b0657263.webp" x="84.5" y="30.80000000000001" width="14" height="14" preserveAspectRatio="xMidYMid slice" clip-path="url(#hface-2)"/><circle cx="91.5" cy="37.80000000000001" r="7" fill="none" stroke="#c3dcee"/>
-<text x="91.5" y="27.80000000000001" textAnchor="middle" fontSize="8" fill="#5d7488">188</text>
-<text x="91.5" y="264" fontSize="8" fill="#5d7488" textAnchor="middle"><tspan x="91.5" dy="11">叶</tspan><tspan x="91.5" dy="9">子</tspan></text>
-<rect x="105" y="48.94999999999999" width="11" height="215.05" rx="2" fill="#2568a8"><title>鬼镰 187cm</title></rect>
-<clipPath id="hface-3"><circle cx="110.5" cy="38.94999999999999" r="7"/></clipPath><image href="assets/img/fde741584945c9d9812f0b7ea609d565375cde536ffb7488cf25e14182ada4f5.webp" x="103.5" y="31.94999999999999" width="14" height="14" preserveAspectRatio="xMidYMid slice" clip-path="url(#hface-3)"/><circle cx="110.5" cy="38.94999999999999" r="7" fill="none" stroke="#c3dcee"/>
-<text x="110.5" y="28.94999999999999" textAnchor="middle" fontSize="8" fill="#5d7488">187</text>
-<text x="110.5" y="264" fontSize="8" fill="#5d7488" textAnchor="middle"><tspan x="110.5" dy="11">鬼</tspan><tspan x="110.5" dy="9">镰</tspan></text>
-<rect x="124" y="48.94999999999999" width="11" height="215.05" rx="2" fill="#2568a8"><title>潘靖 187cm</title></rect>
-<clipPath id="hface-4"><circle cx="129.5" cy="38.94999999999999" r="7"/></clipPath><image href="assets/img/78fec53b166102c5ccb5c88a7961cad7673d2ac0b594b096d2afe834b599ac15.webp" x="122.5" y="31.94999999999999" width="14" height="14" preserveAspectRatio="xMidYMid slice" clip-path="url(#hface-4)"/><circle cx="129.5" cy="38.94999999999999" r="7" fill="none" stroke="#c3dcee"/>
-<text x="129.5" y="28.94999999999999" textAnchor="middle" fontSize="8" fill="#5d7488">187</text>
-<text x="129.5" y="264" fontSize="8" fill="#5d7488" textAnchor="middle"><tspan x="129.5" dy="11">潘</tspan><tspan x="129.5" dy="9">靖</tspan></text>
-<rect x="143" y="50.099999999999994" width="11" height="213.9" rx="2" fill="#2568a8"><title>池年 186cm</title></rect>
-<clipPath id="hface-5"><circle cx="148.5" cy="40.099999999999994" r="7"/></clipPath><image href="assets/img/796a0156432a5f69baf15f1da0ec2af405714bd8640ce56e3b16b07f068a5e65.webp" x="141.5" y="33.099999999999994" width="14" height="14" preserveAspectRatio="xMidYMid slice" clip-path="url(#hface-5)"/><circle cx="148.5" cy="40.099999999999994" r="7" fill="none" stroke="#c3dcee"/>
-<text x="148.5" y="30.099999999999994" textAnchor="middle" fontSize="8" fill="#5d7488">186</text>
-<text x="148.5" y="264" fontSize="8" fill="#5d7488" textAnchor="middle"><tspan x="148.5" dy="11">池</tspan><tspan x="148.5" dy="9">年</tspan></text>
-<rect x="162" y="54.69999999999999" width="11" height="209.3" rx="2" fill="#2568a8"><title>浩克 182cm</title></rect>
-<clipPath id="hface-6"><circle cx="167.5" cy="44.69999999999999" r="7"/></clipPath><image href="assets/img/8f5cbc9fcd2e1d7727c1cc281ff235f657794011542dfe9bab2aee0f001fd096.webp" x="160.5" y="37.69999999999999" width="14" height="14" preserveAspectRatio="xMidYMid slice" clip-path="url(#hface-6)"/><circle cx="167.5" cy="44.69999999999999" r="7" fill="none" stroke="#c3dcee"/>
-<text x="167.5" y="34.69999999999999" textAnchor="middle" fontSize="8" fill="#5d7488">182</text>
-<text x="167.5" y="264" fontSize="8" fill="#5d7488" textAnchor="middle"><tspan x="167.5" dy="11">浩</tspan><tspan x="167.5" dy="9">克</tspan></text>
-<rect x="181" y="54.69999999999999" width="11" height="209.3" rx="2" fill="#2568a8"><title>镜云 182cm</title></rect>
-<clipPath id="hface-7"><circle cx="186.5" cy="44.69999999999999" r="7"/></clipPath><image href="assets/img/aa8b797eeca9cd64f8068bf4edb80ba1e958cf314293bd3deffcf34ceb809f67.webp" x="179.5" y="37.69999999999999" width="14" height="14" preserveAspectRatio="xMidYMid slice" clip-path="url(#hface-7)"/><circle cx="186.5" cy="44.69999999999999" r="7" fill="none" stroke="#c3dcee"/>
-<text x="186.5" y="34.69999999999999" textAnchor="middle" fontSize="8" fill="#5d7488">182</text>
-<text x="186.5" y="264" fontSize="8" fill="#5d7488" textAnchor="middle"><tspan x="186.5" dy="11">镜</tspan><tspan x="186.5" dy="9">云</tspan></text>
-<rect x="200" y="57" width="11" height="207" rx="2" fill="#2568a8"><title>西木子 180cm</title></rect>
-<clipPath id="hface-8"><circle cx="205.5" cy="47" r="7"/></clipPath><image href="assets/img/c9cbd6c8af8bbe1aaf6a9ef3a10b384a42de79339e13445a26b87c13db7b8143.webp" x="198.5" y="40" width="14" height="14" preserveAspectRatio="xMidYMid slice" clip-path="url(#hface-8)"/><circle cx="205.5" cy="47" r="7" fill="none" stroke="#c3dcee"/>
-<text x="205.5" y="37" textAnchor="middle" fontSize="8" fill="#5d7488">180</text>
-<text x="205.5" y="264" fontSize="8" fill="#5d7488" textAnchor="middle"><tspan x="205.5" dy="11">西</tspan><tspan x="205.5" dy="9">木</tspan><tspan x="205.5" dy="9">子</tspan></text>
-<rect x="219" y="57" width="11" height="207" rx="2" fill="#2568a8"><title>泽宇 180cm</title></rect>
-<clipPath id="hface-9"><circle cx="224.5" cy="47" r="7"/></clipPath><image href="assets/img/412513fc8a26b973d383479299fed0effc781a69ad994cd1d06f5fbc8f3d7939.webp" x="217.5" y="40" width="14" height="14" preserveAspectRatio="xMidYMid slice" clip-path="url(#hface-9)"/><circle cx="224.5" cy="47" r="7" fill="none" stroke="#c3dcee"/>
-<text x="224.5" y="37" textAnchor="middle" fontSize="8" fill="#5d7488">180</text>
-<text x="224.5" y="264" fontSize="8" fill="#5d7488" textAnchor="middle"><tspan x="224.5" dy="11">泽</tspan><tspan x="224.5" dy="9">宇</tspan></text>
-<rect x="238" y="62.75" width="11" height="201.25" rx="2" fill="#2568a8"><title>皆逆荒 175cm</title></rect>
-<clipPath id="hface-10"><circle cx="243.5" cy="52.75" r="7"/></clipPath><image href="assets/img/83c1779681deeac090c7141ef6f6fb77fc91b76d6e9684e580ba80f8d8dd48ec.webp" x="236.5" y="45.75" width="14" height="14" preserveAspectRatio="xMidYMid slice" clip-path="url(#hface-10)"/><circle cx="243.5" cy="52.75" r="7" fill="none" stroke="#c3dcee"/>
-<text x="243.5" y="42.75" textAnchor="middle" fontSize="8" fill="#5d7488">175</text>
-<text x="243.5" y="264" fontSize="8" fill="#5d7488" textAnchor="middle"><tspan x="243.5" dy="11">皆</tspan><tspan x="243.5" dy="9">逆</tspan><tspan x="243.5" dy="9">荒</tspan></text>
-<rect x="257" y="62.75" width="11" height="201.25" rx="2" fill="#2568a8"><title>风息 175cm</title></rect>
-<clipPath id="hface-11"><circle cx="262.5" cy="52.75" r="7"/></clipPath><image href="assets/img/7e56a081073d909313d3616715b80f79fa38e0e2d6ee166283a4bb04a258c8f1.webp" x="255.5" y="45.75" width="14" height="14" preserveAspectRatio="xMidYMid slice" clip-path="url(#hface-11)"/><circle cx="262.5" cy="52.75" r="7" fill="none" stroke="#c3dcee"/>
-<text x="262.5" y="42.75" textAnchor="middle" fontSize="8" fill="#5d7488">175</text>
-<text x="262.5" y="264" fontSize="8" fill="#5d7488" textAnchor="middle"><tspan x="262.5" dy="11">风</tspan><tspan x="262.5" dy="9">息</tspan></text>
-<rect x="276" y="63.900000000000006" width="11" height="200.1" rx="2" fill="#2568a8"><title>无限 174cm</title></rect>
-<clipPath id="hface-12"><circle cx="281.5" cy="53.900000000000006" r="7"/></clipPath><image href="assets/img/4243cfb246cd6db98fdc913f557b37821069e3e7ce301396906e58d0cf4e64ee.webp" x="274.5" y="46.900000000000006" width="14" height="14" preserveAspectRatio="xMidYMid slice" clip-path="url(#hface-12)"/><circle cx="281.5" cy="53.900000000000006" r="7" fill="none" stroke="#c3dcee"/>
-<text x="281.5" y="43.900000000000006" textAnchor="middle" fontSize="8" fill="#5d7488">174</text>
-<text x="281.5" y="264" fontSize="8" fill="#5d7488" textAnchor="middle"><tspan x="281.5" dy="11">无</tspan><tspan x="281.5" dy="9">限</tspan></text>
-<rect x="295" y="66.20000000000002" width="11" height="197.79999999999998" rx="2" fill="#2568a8"><title>涅帕 172cm</title></rect>
-<clipPath id="hface-13"><circle cx="300.5" cy="56.20000000000002" r="7"/></clipPath><image href="assets/img/cf302d469b51c89f40b0404284d0f1bed4be849daa4ddbdf298d2ae05fe40d12.webp" x="293.5" y="49.20000000000002" width="14" height="14" preserveAspectRatio="xMidYMid slice" clip-path="url(#hface-13)"/><circle cx="300.5" cy="56.20000000000002" r="7" fill="none" stroke="#c3dcee"/>
-<text x="300.5" y="46.20000000000002" textAnchor="middle" fontSize="8" fill="#5d7488">172</text>
-<text x="300.5" y="264" fontSize="8" fill="#5d7488" textAnchor="middle"><tspan x="300.5" dy="11">涅</tspan><tspan x="300.5" dy="9">帕</tspan></text>
-<rect x="314" y="67.35" width="11" height="196.65" rx="2" fill="#2568a8"><title>冠萱 171cm</title></rect>
-<clipPath id="hface-14"><circle cx="319.5" cy="57.349999999999994" r="7"/></clipPath><image href="assets/faces/face-guanxuan-owner.png" x="312.5" y="50.349999999999994" width="14" height="14" preserveAspectRatio="xMidYMid slice" clip-path="url(#hface-14)"/><circle cx="319.5" cy="57.349999999999994" r="7" fill="none" stroke="#c3dcee"/>
-<text x="319.5" y="47.349999999999994" textAnchor="middle" fontSize="8" fill="#5d7488">171</text>
-<text x="319.5" y="264" fontSize="8" fill="#5d7488" textAnchor="middle"><tspan x="319.5" dy="11">冠</tspan><tspan x="319.5" dy="9">萱</tspan></text>
-<rect x="333" y="67.35" width="11" height="196.65" rx="2" fill="#2568a8"><title>灵遥 171cm</title></rect>
-<clipPath id="hface-15"><circle cx="338.5" cy="57.349999999999994" r="7"/></clipPath><image href="assets/img/2d2a87506382d92cf0e84b2b173e24052de5f4c80827c520e52a19e445102068.webp" x="331.5" y="50.349999999999994" width="14" height="14" preserveAspectRatio="xMidYMid slice" clip-path="url(#hface-15)"/><circle cx="338.5" cy="57.349999999999994" r="7" fill="none" stroke="#c3dcee"/>
-<text x="338.5" y="47.349999999999994" textAnchor="middle" fontSize="8" fill="#5d7488">171</text>
-<text x="338.5" y="264" fontSize="8" fill="#5d7488" textAnchor="middle"><tspan x="338.5" dy="11">灵</tspan><tspan x="338.5" dy="9">遥</tspan></text>
-<rect x="352" y="67.35" width="11" height="196.65" rx="2" fill="#2568a8"><title>鸠老 171cm</title></rect>
-<clipPath id="hface-16"><circle cx="357.5" cy="57.349999999999994" r="7"/></clipPath><image href="assets/img/a6e112521318b84d42e3ece17adba14e646e9feff515ab7a9cccc6126ec2c5ed.webp" x="350.5" y="50.349999999999994" width="14" height="14" preserveAspectRatio="xMidYMid slice" clip-path="url(#hface-16)"/><circle cx="357.5" cy="57.349999999999994" r="7" fill="none" stroke="#c3dcee"/>
-<text x="357.5" y="47.349999999999994" textAnchor="middle" fontSize="8" fill="#5d7488">171</text>
-<text x="357.5" y="264" fontSize="8" fill="#5d7488" textAnchor="middle"><tspan x="357.5" dy="11">鸠</tspan><tspan x="357.5" dy="9">老</tspan></text>
-<rect x="371" y="68.5" width="11" height="195.5" rx="2" fill="#2568a8"><title>莽眼 170cm</title></rect>
-<clipPath id="hface-17"><circle cx="376.5" cy="58.5" r="7"/></clipPath><image href="assets/img/35c711f967c0dde0d40adad86416ced7ce6523d5b3324c836d2ee1aff1c6f70d.webp" x="369.5" y="51.5" width="14" height="14" preserveAspectRatio="xMidYMid slice" clip-path="url(#hface-17)"/><circle cx="376.5" cy="58.5" r="7" fill="none" stroke="#c3dcee"/>
-<text x="376.5" y="48.5" textAnchor="middle" fontSize="8" fill="#5d7488">170</text>
-<text x="376.5" y="264" fontSize="8" fill="#5d7488" textAnchor="middle"><tspan x="376.5" dy="11">莽</tspan><tspan x="376.5" dy="9">眼</tspan></text>
-<rect x="390" y="69.65" width="11" height="194.35" rx="2" fill="#2568a8"><title>甲 169cm</title></rect>
-<clipPath id="hface-18"><circle cx="395.5" cy="59.650000000000006" r="7"/></clipPath><image href="assets/img/2b32a938fcd1e01125ed5a4b93fea177eaea546da273ecc0048de042c3109ed5.webp" x="388.5" y="52.650000000000006" width="14" height="14" preserveAspectRatio="xMidYMid slice" clip-path="url(#hface-18)"/><circle cx="395.5" cy="59.650000000000006" r="7" fill="none" stroke="#c3dcee"/>
-<text x="395.5" y="49.650000000000006" textAnchor="middle" fontSize="8" fill="#5d7488">169</text>
-<text x="395.5" y="264" fontSize="8" fill="#5d7488" textAnchor="middle"><tspan x="395.5" dy="11">甲</tspan></text>
-<rect x="409" y="70.80000000000001" width="11" height="193.2" rx="2" fill="#2568a8"><title>静一 168cm</title></rect>
-<clipPath id="hface-19"><circle cx="414.5" cy="60.80000000000001" r="7"/></clipPath><image href="assets/img/d95a6ad3b38e502ce3bda01df43a34a0ee36b115a116dc6f3bf75612e6f2db55.webp" x="407.5" y="53.80000000000001" width="14" height="14" preserveAspectRatio="xMidYMid slice" clip-path="url(#hface-19)"/><circle cx="414.5" cy="60.80000000000001" r="7" fill="none" stroke="#c3dcee"/>
-<text x="414.5" y="50.80000000000001" textAnchor="middle" fontSize="8" fill="#5d7488">168</text>
-<text x="414.5" y="264" fontSize="8" fill="#5d7488" textAnchor="middle"><tspan x="414.5" dy="11">静</tspan><tspan x="414.5" dy="9">一</tspan></text>
-<rect x="428" y="71.95000000000002" width="11" height="192.04999999999998" rx="2" fill="#2568a8"><title>西地 167cm</title></rect>
-<clipPath id="hface-20"><circle cx="433.5" cy="61.95000000000002" r="7"/></clipPath><image href="assets/img/f0c86cfa9651c2ec8501f5e01e8e04e396fc053794f3290f8abb40f9bfe380ac.webp" x="426.5" y="54.95000000000002" width="14" height="14" preserveAspectRatio="xMidYMid slice" clip-path="url(#hface-20)"/><circle cx="433.5" cy="61.95000000000002" r="7" fill="none" stroke="#c3dcee"/>
-<text x="433.5" y="51.95000000000002" textAnchor="middle" fontSize="8" fill="#5d7488">167</text>
-<text x="433.5" y="264" fontSize="8" fill="#5d7488" textAnchor="middle"><tspan x="433.5" dy="11">西</tspan><tspan x="433.5" dy="9">地</tspan></text>
-<rect x="447" y="71.95000000000002" width="11" height="192.04999999999998" rx="2" fill="#2568a8"><title>洛竹 167cm</title></rect>
-<clipPath id="hface-21"><circle cx="452.5" cy="61.95000000000002" r="7"/></clipPath><image href="assets/faces/face-luozhu-owner.jpg" x="445.5" y="54.95000000000002" width="14" height="14" preserveAspectRatio="xMidYMid slice" clip-path="url(#hface-21)"/><circle cx="452.5" cy="61.95000000000002" r="7" fill="none" stroke="#c3dcee"/>
-<text x="452.5" y="51.95000000000002" textAnchor="middle" fontSize="8" fill="#5d7488">167</text>
-<text x="452.5" y="264" fontSize="8" fill="#5d7488" textAnchor="middle"><tspan x="452.5" dy="11">洛</tspan><tspan x="452.5" dy="9">竹</tspan></text>
-<rect x="466" y="74.25" width="11" height="189.75" rx="2" fill="#2568a8"><title>鹿野 165cm</title></rect>
-<clipPath id="hface-22"><circle cx="471.5" cy="64.25" r="7"/></clipPath><image href="assets/img/10808ad2b907793a6ec2bb2e7992ff69b9a1978bd4454b1dcdb0ef1392236645.webp" x="464.5" y="57.25" width="14" height="14" preserveAspectRatio="xMidYMid slice" clip-path="url(#hface-22)"/><circle cx="471.5" cy="64.25" r="7" fill="none" stroke="#c3dcee"/>
-<text x="471.5" y="54.25" textAnchor="middle" fontSize="8" fill="#5d7488">165</text>
-<text x="471.5" y="264" fontSize="8" fill="#5d7488" textAnchor="middle"><tspan x="471.5" dy="11">鹿</tspan><tspan x="471.5" dy="9">野</tspan></text>
-<rect x="485" y="74.25" width="11" height="189.75" rx="2" fill="#2568a8"><title>大爽 165cm</title></rect>
-<clipPath id="hface-23"><circle cx="490.5" cy="64.25" r="7"/></clipPath><image href="assets/img/a0e98400ed89ac8f1a31c5128d15af6331a061039771e7edda764bdf4f34e183.webp" x="483.5" y="57.25" width="14" height="14" preserveAspectRatio="xMidYMid slice" clip-path="url(#hface-23)"/><circle cx="490.5" cy="64.25" r="7" fill="none" stroke="#c3dcee"/>
-<text x="490.5" y="54.25" textAnchor="middle" fontSize="8" fill="#5d7488">165</text>
-<text x="490.5" y="264" fontSize="8" fill="#5d7488" textAnchor="middle"><tspan x="490.5" dy="11">大</tspan><tspan x="490.5" dy="9">爽</tspan></text>
-<rect x="504" y="77.69999999999999" width="11" height="186.3" rx="2" fill="#2568a8"><title>羽夕 162cm</title></rect>
-<clipPath id="hface-24"><circle cx="509.5" cy="67.69999999999999" r="7"/></clipPath><image href="assets/img/17124d317beb2ab45a0dd6cd94b782f83223acba1ea85f2a5ebf5c0cd6a309d1.webp" x="502.5" y="60.69999999999999" width="14" height="14" preserveAspectRatio="xMidYMid slice" clip-path="url(#hface-24)"/><circle cx="509.5" cy="67.69999999999999" r="7" fill="none" stroke="#c3dcee"/>
-<text x="509.5" y="57.69999999999999" textAnchor="middle" fontSize="8" fill="#5d7488">162</text>
-<text x="509.5" y="264" fontSize="8" fill="#5d7488" textAnchor="middle"><tspan x="509.5" dy="11">羽</tspan><tspan x="509.5" dy="9">夕</tspan></text>
-<rect x="523" y="77.69999999999999" width="11" height="186.3" rx="2" fill="#2568a8"><title>天虎 162cm</title></rect>
-<clipPath id="hface-25"><circle cx="528.5" cy="67.69999999999999" r="7"/></clipPath><image href="assets/img/57149668c104af7b24ebb6866a6568f1484ad55194352d5a8ef6978735f19ca2.webp" x="521.5" y="60.69999999999999" width="14" height="14" preserveAspectRatio="xMidYMid slice" clip-path="url(#hface-25)"/><circle cx="528.5" cy="67.69999999999999" r="7" fill="none" stroke="#c3dcee"/>
-<text x="528.5" y="57.69999999999999" textAnchor="middle" fontSize="8" fill="#5d7488">162</text>
-<text x="528.5" y="264" fontSize="8" fill="#5d7488" textAnchor="middle"><tspan x="528.5" dy="11">天</tspan><tspan x="528.5" dy="9">虎</tspan></text>
-<rect x="542" y="77.69999999999999" width="11" height="186.3" rx="2" fill="#2568a8"><title>白游 162cm</title></rect>
-<clipPath id="hface-26"><circle cx="547.5" cy="67.69999999999999" r="7"/></clipPath><image href="assets/img/0dd8d5f1153e12868ddbb4ed05d2ae127cf8ddb3cc1aec715817d95250d6b453.webp" x="540.5" y="60.69999999999999" width="14" height="14" preserveAspectRatio="xMidYMid slice" clip-path="url(#hface-26)"/><circle cx="547.5" cy="67.69999999999999" r="7" fill="none" stroke="#c3dcee"/>
-<text x="547.5" y="57.69999999999999" textAnchor="middle" fontSize="8" fill="#5d7488">162</text>
-<text x="547.5" y="264" fontSize="8" fill="#5d7488" textAnchor="middle"><tspan x="547.5" dy="11">白</tspan><tspan x="547.5" dy="9">游</tspan></text>
-<rect x="561" y="80" width="11" height="184" rx="2" fill="#2568a8"><title>鹤天 160cm</title></rect>
-<clipPath id="hface-27"><circle cx="566.5" cy="70" r="7"/></clipPath><image href="assets/img/eae08e2c480684ba1c6b5259df93740adff3ee4a516249fc633132c1a9f05e64.webp" x="559.5" y="63" width="14" height="14" preserveAspectRatio="xMidYMid slice" clip-path="url(#hface-27)"/><circle cx="566.5" cy="70" r="7" fill="none" stroke="#c3dcee"/>
-<text x="566.5" y="60" textAnchor="middle" fontSize="8" fill="#5d7488">160</text>
-<text x="566.5" y="264" fontSize="8" fill="#5d7488" textAnchor="middle"><tspan x="566.5" dy="11">鹤</tspan><tspan x="566.5" dy="9">天</tspan></text>
-<rect x="580" y="82.29999999999998" width="11" height="181.70000000000002" rx="2" fill="#2568a8"><title>乙 158cm</title></rect>
-<clipPath id="hface-28"><circle cx="585.5" cy="72.29999999999998" r="7"/></clipPath><image href="assets/img/b752734a08af746679942205d981c82a1223efddb4da6e87a3677dd8f22c4e54.webp" x="578.5" y="65.29999999999998" width="14" height="14" preserveAspectRatio="xMidYMid slice" clip-path="url(#hface-28)"/><circle cx="585.5" cy="72.29999999999998" r="7" fill="none" stroke="#c3dcee"/>
-<text x="585.5" y="62.29999999999998" textAnchor="middle" fontSize="8" fill="#5d7488">158</text>
-<text x="585.5" y="264" fontSize="8" fill="#5d7488" textAnchor="middle"><tspan x="585.5" dy="11">乙</tspan></text>
-<rect x="599" y="84.6" width="11" height="179.4" rx="2" fill="#2568a8"><title>阿赫 156cm</title></rect>
-<clipPath id="hface-29"><circle cx="604.5" cy="74.6" r="7"/></clipPath><image href="assets/img/02d9caee0176cc4e0e87aa8f654dcc909d5d95988813fc4d539351ce27bd14df.webp" x="597.5" y="67.6" width="14" height="14" preserveAspectRatio="xMidYMid slice" clip-path="url(#hface-29)"/><circle cx="604.5" cy="74.6" r="7" fill="none" stroke="#c3dcee"/>
-<text x="604.5" y="64.6" textAnchor="middle" fontSize="8" fill="#5d7488">156</text>
-<text x="604.5" y="264" fontSize="8" fill="#5d7488" textAnchor="middle"><tspan x="604.5" dy="11">阿</tspan><tspan x="604.5" dy="9">赫</tspan></text>
-<rect x="618" y="88.04999999999998" width="11" height="175.95000000000002" rx="2" fill="#2568a8"><title>画虎（人形態） 153cm</title></rect>
-<clipPath id="hface-30"><circle cx="623.5" cy="78.04999999999998" r="7"/></clipPath><image href="assets/img/4070c056212ae6dc5378aa5fa5ec782ee13ecb9aa2e0462357bb9c2f956e56ba.webp" x="616.5" y="71.04999999999998" width="14" height="14" preserveAspectRatio="xMidYMid slice" clip-path="url(#hface-30)"/><circle cx="623.5" cy="78.04999999999998" r="7" fill="none" stroke="#c3dcee"/>
-<text x="623.5" y="68.04999999999998" textAnchor="middle" fontSize="8" fill="#5d7488">153</text>
-<text x="623.5" y="264" fontSize="8" fill="#5d7488" textAnchor="middle"><tspan x="623.5" dy="11">画</tspan><tspan x="623.5" dy="9">虎</tspan><tspan x="623.5" dy="9">（</tspan><tspan x="623.5" dy="9">人</tspan><tspan x="623.5" dy="9">形</tspan><tspan x="623.5" dy="9">態</tspan><tspan x="623.5" dy="9">）</tspan></text>
-<rect x="637" y="90.35" width="11" height="173.65" rx="2" fill="#2568a8"><title>闵翔 151cm</title></rect>
-<clipPath id="hface-31"><circle cx="642.5" cy="80.35" r="7"/></clipPath><image href="assets/img/ad7efedbd95808bfee94f1f33821a3a88cb864f04e8778a0508a5b389500600d.webp" x="635.5" y="73.35" width="14" height="14" preserveAspectRatio="xMidYMid slice" clip-path="url(#hface-31)"/><circle cx="642.5" cy="80.35" r="7" fill="none" stroke="#c3dcee"/>
-<text x="642.5" y="70.35" textAnchor="middle" fontSize="8" fill="#5d7488">151</text>
-<text x="642.5" y="264" fontSize="8" fill="#5d7488" textAnchor="middle"><tspan x="642.5" dy="11">闵</tspan><tspan x="642.5" dy="9">翔</tspan></text>
-<rect x="656" y="93.80000000000001" width="11" height="170.2" rx="2" fill="#2568a8"><title>鳄鱼 148cm</title></rect>
-<clipPath id="hface-32"><circle cx="661.5" cy="83.80000000000001" r="7"/></clipPath><image href="assets/img/36a7c61bf465f14fa8d764a99b24ba8914761b447d12adb485b40caeb986096e.webp" x="654.5" y="76.80000000000001" width="14" height="14" preserveAspectRatio="xMidYMid slice" clip-path="url(#hface-32)"/><circle cx="661.5" cy="83.80000000000001" r="7" fill="none" stroke="#c3dcee"/>
-<text x="661.5" y="73.80000000000001" textAnchor="middle" fontSize="8" fill="#5d7488">148</text>
-<text x="661.5" y="264" fontSize="8" fill="#5d7488" textAnchor="middle"><tspan x="661.5" dy="11">鳄</tspan><tspan x="661.5" dy="9">鱼</tspan></text>
-<rect x="675" y="96.1" width="11" height="167.9" rx="2" fill="#2568a8"><title>虚淮 146cm</title></rect>
-<clipPath id="hface-33"><circle cx="680.5" cy="86.1" r="7"/></clipPath><image href="assets/img/d71fe20553ff2d39b39f695aaf441800a6fa50ea7e7a15f4cbc8c0e55072af8e.webp" x="673.5" y="79.1" width="14" height="14" preserveAspectRatio="xMidYMid slice" clip-path="url(#hface-33)"/><circle cx="680.5" cy="86.1" r="7" fill="none" stroke="#c3dcee"/>
-<text x="680.5" y="76.1" textAnchor="middle" fontSize="8" fill="#5d7488">146</text>
-<text x="680.5" y="264" fontSize="8" fill="#5d7488" textAnchor="middle"><tspan x="680.5" dy="11">虚</tspan><tspan x="680.5" dy="9">淮</tspan></text>
-<rect x="694" y="109.89999999999998" width="11" height="154.10000000000002" rx="2" fill="#2568a8"><title>逸风 134cm</title></rect>
-<clipPath id="hface-34"><circle cx="699.5" cy="99.89999999999998" r="7"/></clipPath><image href="assets/faces/face-yifeng-owner.png" x="692.5" y="92.89999999999998" width="14" height="14" preserveAspectRatio="xMidYMid slice" clip-path="url(#hface-34)"/><circle cx="699.5" cy="99.89999999999998" r="7" fill="none" stroke="#c3dcee"/>
-<text x="699.5" y="89.89999999999998" textAnchor="middle" fontSize="8" fill="#5d7488">134</text>
-<text x="699.5" y="264" fontSize="8" fill="#5d7488" textAnchor="middle"><tspan x="699.5" dy="11">逸</tspan><tspan x="699.5" dy="9">风</tspan></text>
-<rect x="713" y="122.55000000000001" width="11" height="141.45" rx="2" fill="#2568a8"><title>哪吒 123cm</title></rect>
-<clipPath id="hface-35"><circle cx="718.5" cy="112.55000000000001" r="7"/></clipPath><image href="assets/img/ffc9cf65a53968c44697801ca7cdf95ecebb266bab58b84eb70b16f14e7dd5e9.webp" x="711.5" y="105.55000000000001" width="14" height="14" preserveAspectRatio="xMidYMid slice" clip-path="url(#hface-35)"/><circle cx="718.5" cy="112.55000000000001" r="7" fill="none" stroke="#c3dcee"/>
-<text x="718.5" y="102.55000000000001" textAnchor="middle" fontSize="8" fill="#5d7488">123</text>
-<text x="718.5" y="264" fontSize="8" fill="#5d7488" textAnchor="middle"><tspan x="718.5" dy="11">哪</tspan><tspan x="718.5" dy="9">吒</tspan></text>
-<rect x="732" y="131.75" width="11" height="132.25" rx="2" fill="#2568a8"><title>雨笛 115cm</title></rect>
-<clipPath id="hface-36"><circle cx="737.5" cy="121.75" r="7"/></clipPath><image href="assets/img/747bf4e4c42f77c9577481c26bd108d3716a98dd8d450b5387e6c23e93b172d6.webp" x="730.5" y="114.75" width="14" height="14" preserveAspectRatio="xMidYMid slice" clip-path="url(#hface-36)"/><circle cx="737.5" cy="121.75" r="7" fill="none" stroke="#c3dcee"/>
-<text x="737.5" y="111.75" textAnchor="middle" fontSize="8" fill="#5d7488">115</text>
-<text x="737.5" y="264" fontSize="8" fill="#5d7488" textAnchor="middle"><tspan x="737.5" dy="11">雨</tspan><tspan x="737.5" dy="9">笛</tspan></text>
-<rect x="751" y="139.8" width="11" height="124.2" rx="2" fill="#2568a8"><title>若水 108cm</title></rect>
-<clipPath id="hface-37"><circle cx="756.5" cy="129.8" r="7"/></clipPath><image href="assets/faces/material-face-ruoshui.jpg" x="749.5" y="122.80000000000001" width="14" height="14" preserveAspectRatio="xMidYMid slice" clip-path="url(#hface-37)"/><circle cx="756.5" cy="129.8" r="7" fill="none" stroke="#c3dcee"/>
-<text x="756.5" y="119.80000000000001" textAnchor="middle" fontSize="8" fill="#5d7488">108</text>
-<text x="756.5" y="264" fontSize="8" fill="#5d7488" textAnchor="middle"><tspan x="756.5" dy="11">若</tspan><tspan x="756.5" dy="9">水</tspan></text>
-<rect x="770" y="150.15" width="11" height="113.85" rx="2" fill="#2568a8"><title>天介 99cm</title></rect>
-<clipPath id="hface-38"><circle cx="775.5" cy="140.15" r="7"/></clipPath><image href="assets/img/410006c23d17237885e7f74c876b538dba23f7a63b4e50c6a31e5105b09dfe8c.webp" x="768.5" y="133.15" width="14" height="14" preserveAspectRatio="xMidYMid slice" clip-path="url(#hface-38)"/><circle cx="775.5" cy="140.15" r="7" fill="none" stroke="#c3dcee"/>
-<text x="775.5" y="130.15" textAnchor="middle" fontSize="8" fill="#5d7488">99</text>
-<text x="775.5" y="264" fontSize="8" fill="#5d7488" textAnchor="middle"><tspan x="775.5" dy="11">天</tspan><tspan x="775.5" dy="9">介</tspan></text>
-<rect x="789" y="162.8" width="11" height="101.2" rx="2" fill="#2568a8"><title>画虎（虎形態） 88cm</title></rect>
-<clipPath id="hface-39"><circle cx="794.5" cy="152.8" r="7"/></clipPath><image href="assets/img/5b3a00e19e608eec5187ded645dab0a9788e74fd476d0164b7eb0f52efa064bc.webp" x="787.5" y="145.8" width="14" height="14" preserveAspectRatio="xMidYMid slice" clip-path="url(#hface-39)"/><circle cx="794.5" cy="152.8" r="7" fill="none" stroke="#c3dcee"/>
-<text x="794.5" y="142.8" textAnchor="middle" fontSize="8" fill="#5d7488">88</text>
-<text x="794.5" y="264" fontSize="8" fill="#5d7488" textAnchor="middle"><tspan x="794.5" dy="11">画</tspan><tspan x="794.5" dy="9">虎</tspan><tspan x="794.5" dy="9">（</tspan><tspan x="794.5" dy="9">虎</tspan><tspan x="794.5" dy="9">形</tspan><tspan x="794.5" dy="9">態</tspan><tspan x="794.5" dy="9">）</tspan></text>
-<rect x="808" y="165.10000000000002" width="11" height="98.89999999999999" rx="2" fill="#2568a8"><title>小黑 86cm</title></rect>
-<clipPath id="hface-40"><circle cx="813.5" cy="155.10000000000002" r="7"/></clipPath><image href="assets/faces/face-xiaohei-owner.jpg" x="806.5" y="148.10000000000002" width="14" height="14" preserveAspectRatio="xMidYMid slice" clip-path="url(#hface-40)"/><circle cx="813.5" cy="155.10000000000002" r="7" fill="none" stroke="#c3dcee"/>
-<text x="813.5" y="145.10000000000002" textAnchor="middle" fontSize="8" fill="#5d7488">86</text>
-<text x="813.5" y="264" fontSize="8" fill="#5d7488" textAnchor="middle"><tspan x="813.5" dy="11">小</tspan><tspan x="813.5" dy="9">黑</tspan></text>
-<rect x="827" y="176.6" width="11" height="87.4" rx="2" fill="#2568a8"><title>花轮 76cm</title></rect>
-<clipPath id="hface-41"><circle cx="832.5" cy="166.6" r="7"/></clipPath><image href="assets/img/c9adb66b21f7dcb5fdb737c6e5d358c63c000ff11969cf6d240a7410729bd88e.webp" x="825.5" y="159.6" width="14" height="14" preserveAspectRatio="xMidYMid slice" clip-path="url(#hface-41)"/><circle cx="832.5" cy="166.6" r="7" fill="none" stroke="#c3dcee"/>
-<text x="832.5" y="156.6" textAnchor="middle" fontSize="8" fill="#5d7488">76</text>
-<text x="832.5" y="264" fontSize="8" fill="#5d7488" textAnchor="middle"><tspan x="832.5" dy="11">花</tspan><tspan x="832.5" dy="9">轮</tspan></text>
-<rect x="846" y="183.5" width="11" height="80.5" rx="2" fill="#2568a8"><title>毛毛 70cm</title></rect>
-<clipPath id="hface-42"><circle cx="851.5" cy="173.5" r="7"/></clipPath><image href="assets/img/1be18f67d4e7a407b732826be84293450b418fa64bd0857d59c13bef62443def.webp" x="844.5" y="166.5" width="14" height="14" preserveAspectRatio="xMidYMid slice" clip-path="url(#hface-42)"/><circle cx="851.5" cy="173.5" r="7" fill="none" stroke="#c3dcee"/>
-<text x="851.5" y="163.5" textAnchor="middle" fontSize="8" fill="#5d7488">70</text>
-<text x="851.5" y="264" fontSize="8" fill="#5d7488" textAnchor="middle"><tspan x="851.5" dy="11">毛</tspan><tspan x="851.5" dy="9">毛</tspan></text>
-<rect x="865" y="237.55" width="11" height="26.450000000000003" rx="2" fill="#2568a8"><title>画虎 23cm</title></rect>
-<clipPath id="hface-43"><circle cx="870.5" cy="227.55" r="7"/></clipPath><image href="assets/img/07ebb94159450dcaa1c722758e66530cbcbaca046bed85dc32b53118f6a9fb41.webp" x="863.5" y="220.55" width="14" height="14" preserveAspectRatio="xMidYMid slice" clip-path="url(#hface-43)"/><circle cx="870.5" cy="227.55" r="7" fill="none" stroke="#c3dcee"/>
-<text x="870.5" y="217.55" textAnchor="middle" fontSize="8" fill="#5d7488">23</text>
-<text x="870.5" y="264" fontSize="8" fill="#5d7488" textAnchor="middle"><tspan x="870.5" dy="11">画</tspan><tspan x="870.5" dy="9">虎</tspan></text>
-<rect x="884" y="237.55" width="11" height="26.450000000000003" rx="2" fill="#2568a8"><title>小黑（原形（黒猫）） 23cm</title></rect>
-<clipPath id="hface-44"><circle cx="889.5" cy="227.55" r="7"/></clipPath><image href="assets/img/0c7134514323da85981207c60bda00ba735dcdea93d1f18f31aa5dcd08c1ef5f.webp" x="882.5" y="220.55" width="14" height="14" preserveAspectRatio="xMidYMid slice" clip-path="url(#hface-44)"/><circle cx="889.5" cy="227.55" r="7" fill="none" stroke="#c3dcee"/>
-<text x="889.5" y="217.55" textAnchor="middle" fontSize="8" fill="#5d7488">23</text>
-<text x="889.5" y="264" fontSize="8" fill="#5d7488" textAnchor="middle"><tspan x="889.5" dy="11">小</tspan><tspan x="889.5" dy="9">黑</tspan><tspan x="889.5" dy="9">（</tspan><tspan x="889.5" dy="9">原</tspan><tspan x="889.5" dy="9">形</tspan><tspan x="889.5" dy="9">（</tspan><tspan x="889.5" dy="9">黒</tspan><tspan x="889.5" dy="9">猫</tspan><tspan x="889.5" dy="9">）</tspan><tspan x="889.5" dy="9">）</tspan></text>
+<rect x="0" y="0" width="1267" height="408" fill="#ffffff"/>
+<line x1="46" y1="284" x2="1261" y2="284" stroke="#c3dcee" stroke-width="1"/>
+<text x="40" y="287" textAnchor="end" fontSize="9.5" fill="#5d7488">0cm</text>
+<line x1="46" y1="226.5" x2="1261" y2="226.5" stroke="#c3dcee" stroke-width="1"/>
+<text x="40" y="229.5" textAnchor="end" fontSize="9.5" fill="#5d7488">50cm</text>
+<line x1="46" y1="169" x2="1261" y2="169" stroke="#c3dcee" stroke-width="1"/>
+<text x="40" y="172" textAnchor="end" fontSize="9.5" fill="#5d7488">100cm</text>
+<line x1="46" y1="111.5" x2="1261" y2="111.5" stroke="#c3dcee" stroke-width="1"/>
+<text x="40" y="114.5" textAnchor="end" fontSize="9.5" fill="#5d7488">150cm</text>
+<line x1="46" y1="54" x2="1261" y2="54" stroke="#c3dcee" stroke-width="1"/>
+<text x="40" y="57" textAnchor="end" fontSize="9.5" fill="#5d7488">200cm</text>
+<rect x="52" y="56.30000000000001" width="15" height="227.7" rx="2" fill="#2568a8"><title>大须 198cm</title></rect>
+<clipPath id="hface-0"><circle cx="59.5" cy="45.30000000000001" r="8"/></clipPath><image href="assets/img/fd07f8f81de51b7a2622a3776ceba59bbfa5c818995e08441678bf87fde624b3.webp" x="51.5" y="37.30000000000001" width="16" height="16" preserveAspectRatio="xMidYMid slice" clip-path="url(#hface-0)"/><circle cx="59.5" cy="45.30000000000001" r="8" fill="none" stroke="#c3dcee"/>
+<text x="59.5" y="34.30000000000001" textAnchor="middle" fontSize="9.5" fill="#5d7488">198</text>
+<text x="59.5" y="284" fontSize="9.5" fill="#5d7488" textAnchor="middle"><tspan x="59.5" dy="13">大</tspan><tspan x="59.5" dy="11">须</tspan></text>
+<rect x="79" y="56.30000000000001" width="15" height="227.7" rx="2" fill="#2568a8"><title>兆岳 198cm</title></rect>
+<clipPath id="hface-1"><circle cx="86.5" cy="45.30000000000001" r="8"/></clipPath><image href="assets/img/2a64b2799f350f4b8bc51858f834004045ed4f44f5d95aae88591ade094b73e7.webp" x="78.5" y="37.30000000000001" width="16" height="16" preserveAspectRatio="xMidYMid slice" clip-path="url(#hface-1)"/><circle cx="86.5" cy="45.30000000000001" r="8" fill="none" stroke="#c3dcee"/>
+<text x="86.5" y="19.30000000000001" textAnchor="middle" fontSize="9.5" fill="#5d7488">198</text>
+<text x="86.5" y="284" fontSize="9.5" fill="#5d7488" textAnchor="middle"><tspan x="86.5" dy="13">兆</tspan><tspan x="86.5" dy="11">岳</tspan></text>
+<rect x="106" y="67.80000000000001" width="15" height="216.2" rx="2" fill="#2568a8"><title>叶子 188cm</title></rect>
+<clipPath id="hface-2"><circle cx="113.5" cy="56.80000000000001" r="8"/></clipPath><image href="assets/img/ec82cccc16633f0eb4e54f94ea48e779081c52ad7a0a3453f49b3f01b0657263.webp" x="105.5" y="48.80000000000001" width="16" height="16" preserveAspectRatio="xMidYMid slice" clip-path="url(#hface-2)"/><circle cx="113.5" cy="56.80000000000001" r="8" fill="none" stroke="#c3dcee"/>
+<text x="113.5" y="45.80000000000001" textAnchor="middle" fontSize="9.5" fill="#5d7488">188</text>
+<text x="113.5" y="284" fontSize="9.5" fill="#5d7488" textAnchor="middle"><tspan x="113.5" dy="13">叶</tspan><tspan x="113.5" dy="11">子</tspan></text>
+<rect x="133" y="68.94999999999999" width="15" height="215.05" rx="2" fill="#2568a8"><title>鬼镰 187cm</title></rect>
+<clipPath id="hface-3"><circle cx="140.5" cy="57.94999999999999" r="8"/></clipPath><image href="assets/img/fde741584945c9d9812f0b7ea609d565375cde536ffb7488cf25e14182ada4f5.webp" x="132.5" y="49.94999999999999" width="16" height="16" preserveAspectRatio="xMidYMid slice" clip-path="url(#hface-3)"/><circle cx="140.5" cy="57.94999999999999" r="8" fill="none" stroke="#c3dcee"/>
+<text x="140.5" y="31.94999999999999" textAnchor="middle" fontSize="9.5" fill="#5d7488">187</text>
+<text x="140.5" y="284" fontSize="9.5" fill="#5d7488" textAnchor="middle"><tspan x="140.5" dy="13">鬼</tspan><tspan x="140.5" dy="11">镰</tspan></text>
+<rect x="160" y="68.94999999999999" width="15" height="215.05" rx="2" fill="#2568a8"><title>潘靖 187cm</title></rect>
+<clipPath id="hface-4"><circle cx="167.5" cy="57.94999999999999" r="8"/></clipPath><image href="assets/img/78fec53b166102c5ccb5c88a7961cad7673d2ac0b594b096d2afe834b599ac15.webp" x="159.5" y="49.94999999999999" width="16" height="16" preserveAspectRatio="xMidYMid slice" clip-path="url(#hface-4)"/><circle cx="167.5" cy="57.94999999999999" r="8" fill="none" stroke="#c3dcee"/>
+<text x="167.5" y="46.94999999999999" textAnchor="middle" fontSize="9.5" fill="#5d7488">187</text>
+<text x="167.5" y="284" fontSize="9.5" fill="#5d7488" textAnchor="middle"><tspan x="167.5" dy="13">潘</tspan><tspan x="167.5" dy="11">靖</tspan></text>
+<rect x="187" y="70.1" width="15" height="213.9" rx="2" fill="#2568a8"><title>池年 186cm</title></rect>
+<clipPath id="hface-5"><circle cx="194.5" cy="59.099999999999994" r="8"/></clipPath><image href="assets/img/796a0156432a5f69baf15f1da0ec2af405714bd8640ce56e3b16b07f068a5e65.webp" x="186.5" y="51.099999999999994" width="16" height="16" preserveAspectRatio="xMidYMid slice" clip-path="url(#hface-5)"/><circle cx="194.5" cy="59.099999999999994" r="8" fill="none" stroke="#c3dcee"/>
+<text x="194.5" y="33.099999999999994" textAnchor="middle" fontSize="9.5" fill="#5d7488">186</text>
+<text x="194.5" y="284" fontSize="9.5" fill="#5d7488" textAnchor="middle"><tspan x="194.5" dy="13">池</tspan><tspan x="194.5" dy="11">年</tspan></text>
+<rect x="214" y="74.69999999999999" width="15" height="209.3" rx="2" fill="#2568a8"><title>浩克 182cm</title></rect>
+<clipPath id="hface-6"><circle cx="221.5" cy="63.69999999999999" r="8"/></clipPath><image href="assets/img/8f5cbc9fcd2e1d7727c1cc281ff235f657794011542dfe9bab2aee0f001fd096.webp" x="213.5" y="55.69999999999999" width="16" height="16" preserveAspectRatio="xMidYMid slice" clip-path="url(#hface-6)"/><circle cx="221.5" cy="63.69999999999999" r="8" fill="none" stroke="#c3dcee"/>
+<text x="221.5" y="52.69999999999999" textAnchor="middle" fontSize="9.5" fill="#5d7488">182</text>
+<text x="221.5" y="284" fontSize="9.5" fill="#5d7488" textAnchor="middle"><tspan x="221.5" dy="13">浩</tspan><tspan x="221.5" dy="11">克</tspan></text>
+<rect x="241" y="74.69999999999999" width="15" height="209.3" rx="2" fill="#2568a8"><title>镜云 182cm</title></rect>
+<clipPath id="hface-7"><circle cx="248.5" cy="63.69999999999999" r="8"/></clipPath><image href="assets/img/aa8b797eeca9cd64f8068bf4edb80ba1e958cf314293bd3deffcf34ceb809f67.webp" x="240.5" y="55.69999999999999" width="16" height="16" preserveAspectRatio="xMidYMid slice" clip-path="url(#hface-7)"/><circle cx="248.5" cy="63.69999999999999" r="8" fill="none" stroke="#c3dcee"/>
+<text x="248.5" y="37.69999999999999" textAnchor="middle" fontSize="9.5" fill="#5d7488">182</text>
+<text x="248.5" y="284" fontSize="9.5" fill="#5d7488" textAnchor="middle"><tspan x="248.5" dy="13">镜</tspan><tspan x="248.5" dy="11">云</tspan></text>
+<rect x="268" y="77" width="15" height="207" rx="2" fill="#2568a8"><title>西木子 180cm</title></rect>
+<clipPath id="hface-8"><circle cx="275.5" cy="66" r="8"/></clipPath><image href="assets/img/c9cbd6c8af8bbe1aaf6a9ef3a10b384a42de79339e13445a26b87c13db7b8143.webp" x="267.5" y="58" width="16" height="16" preserveAspectRatio="xMidYMid slice" clip-path="url(#hface-8)"/><circle cx="275.5" cy="66" r="8" fill="none" stroke="#c3dcee"/>
+<text x="275.5" y="55" textAnchor="middle" fontSize="9.5" fill="#5d7488">180</text>
+<text x="275.5" y="284" fontSize="9.5" fill="#5d7488" textAnchor="middle"><tspan x="275.5" dy="13">西</tspan><tspan x="275.5" dy="11">木</tspan><tspan x="275.5" dy="11">子</tspan></text>
+<rect x="295" y="77" width="15" height="207" rx="2" fill="#2568a8"><title>泽宇 180cm</title></rect>
+<clipPath id="hface-9"><circle cx="302.5" cy="66" r="8"/></clipPath><image href="assets/img/412513fc8a26b973d383479299fed0effc781a69ad994cd1d06f5fbc8f3d7939.webp" x="294.5" y="58" width="16" height="16" preserveAspectRatio="xMidYMid slice" clip-path="url(#hface-9)"/><circle cx="302.5" cy="66" r="8" fill="none" stroke="#c3dcee"/>
+<text x="302.5" y="40" textAnchor="middle" fontSize="9.5" fill="#5d7488">180</text>
+<text x="302.5" y="284" fontSize="9.5" fill="#5d7488" textAnchor="middle"><tspan x="302.5" dy="13">泽</tspan><tspan x="302.5" dy="11">宇</tspan></text>
+<rect x="322" y="82.75" width="15" height="201.25" rx="2" fill="#2568a8"><title>皆逆荒 175cm</title></rect>
+<clipPath id="hface-10"><circle cx="329.5" cy="71.75" r="8"/></clipPath><image href="assets/img/83c1779681deeac090c7141ef6f6fb77fc91b76d6e9684e580ba80f8d8dd48ec.webp" x="321.5" y="63.75" width="16" height="16" preserveAspectRatio="xMidYMid slice" clip-path="url(#hface-10)"/><circle cx="329.5" cy="71.75" r="8" fill="none" stroke="#c3dcee"/>
+<text x="329.5" y="60.75" textAnchor="middle" fontSize="9.5" fill="#5d7488">175</text>
+<text x="329.5" y="284" fontSize="9.5" fill="#5d7488" textAnchor="middle"><tspan x="329.5" dy="13">皆</tspan><tspan x="329.5" dy="11">逆</tspan><tspan x="329.5" dy="11">荒</tspan></text>
+<rect x="349" y="82.75" width="15" height="201.25" rx="2" fill="#2568a8"><title>风息 175cm</title></rect>
+<clipPath id="hface-11"><circle cx="356.5" cy="71.75" r="8"/></clipPath><image href="assets/img/7e56a081073d909313d3616715b80f79fa38e0e2d6ee166283a4bb04a258c8f1.webp" x="348.5" y="63.75" width="16" height="16" preserveAspectRatio="xMidYMid slice" clip-path="url(#hface-11)"/><circle cx="356.5" cy="71.75" r="8" fill="none" stroke="#c3dcee"/>
+<text x="356.5" y="45.75" textAnchor="middle" fontSize="9.5" fill="#5d7488">175</text>
+<text x="356.5" y="284" fontSize="9.5" fill="#5d7488" textAnchor="middle"><tspan x="356.5" dy="13">风</tspan><tspan x="356.5" dy="11">息</tspan></text>
+<rect x="376" y="83.9" width="15" height="200.1" rx="2" fill="#2568a8"><title>无限 174cm</title></rect>
+<clipPath id="hface-12"><circle cx="383.5" cy="72.9" r="8"/></clipPath><image href="assets/img/4243cfb246cd6db98fdc913f557b37821069e3e7ce301396906e58d0cf4e64ee.webp" x="375.5" y="64.9" width="16" height="16" preserveAspectRatio="xMidYMid slice" clip-path="url(#hface-12)"/><circle cx="383.5" cy="72.9" r="8" fill="none" stroke="#c3dcee"/>
+<text x="383.5" y="61.900000000000006" textAnchor="middle" fontSize="9.5" fill="#5d7488">174</text>
+<text x="383.5" y="284" fontSize="9.5" fill="#5d7488" textAnchor="middle"><tspan x="383.5" dy="13">无</tspan><tspan x="383.5" dy="11">限</tspan></text>
+<rect x="403" y="86.20000000000002" width="15" height="197.79999999999998" rx="2" fill="#2568a8"><title>涅帕 172cm</title></rect>
+<clipPath id="hface-13"><circle cx="410.5" cy="75.20000000000002" r="8"/></clipPath><image href="assets/img/cf302d469b51c89f40b0404284d0f1bed4be849daa4ddbdf298d2ae05fe40d12.webp" x="402.5" y="67.20000000000002" width="16" height="16" preserveAspectRatio="xMidYMid slice" clip-path="url(#hface-13)"/><circle cx="410.5" cy="75.20000000000002" r="8" fill="none" stroke="#c3dcee"/>
+<text x="410.5" y="49.20000000000002" textAnchor="middle" fontSize="9.5" fill="#5d7488">172</text>
+<text x="410.5" y="284" fontSize="9.5" fill="#5d7488" textAnchor="middle"><tspan x="410.5" dy="13">涅</tspan><tspan x="410.5" dy="11">帕</tspan></text>
+<rect x="430" y="87.35" width="15" height="196.65" rx="2" fill="#2568a8"><title>冠萱 171cm</title></rect>
+<clipPath id="hface-14"><circle cx="437.5" cy="76.35" r="8"/></clipPath><image href="assets/faces/face-guanxuan-owner.png" x="429.5" y="68.35" width="16" height="16" preserveAspectRatio="xMidYMid slice" clip-path="url(#hface-14)"/><circle cx="437.5" cy="76.35" r="8" fill="none" stroke="#c3dcee"/>
+<text x="437.5" y="65.35" textAnchor="middle" fontSize="9.5" fill="#5d7488">171</text>
+<text x="437.5" y="284" fontSize="9.5" fill="#5d7488" textAnchor="middle"><tspan x="437.5" dy="13">冠</tspan><tspan x="437.5" dy="11">萱</tspan></text>
+<rect x="457" y="87.35" width="15" height="196.65" rx="2" fill="#2568a8"><title>灵遥 171cm</title></rect>
+<clipPath id="hface-15"><circle cx="464.5" cy="76.35" r="8"/></clipPath><image href="assets/img/2d2a87506382d92cf0e84b2b173e24052de5f4c80827c520e52a19e445102068.webp" x="456.5" y="68.35" width="16" height="16" preserveAspectRatio="xMidYMid slice" clip-path="url(#hface-15)"/><circle cx="464.5" cy="76.35" r="8" fill="none" stroke="#c3dcee"/>
+<text x="464.5" y="50.349999999999994" textAnchor="middle" fontSize="9.5" fill="#5d7488">171</text>
+<text x="464.5" y="284" fontSize="9.5" fill="#5d7488" textAnchor="middle"><tspan x="464.5" dy="13">灵</tspan><tspan x="464.5" dy="11">遥</tspan></text>
+<rect x="484" y="87.35" width="15" height="196.65" rx="2" fill="#2568a8"><title>鸠老 171cm</title></rect>
+<clipPath id="hface-16"><circle cx="491.5" cy="76.35" r="8"/></clipPath><image href="assets/img/a6e112521318b84d42e3ece17adba14e646e9feff515ab7a9cccc6126ec2c5ed.webp" x="483.5" y="68.35" width="16" height="16" preserveAspectRatio="xMidYMid slice" clip-path="url(#hface-16)"/><circle cx="491.5" cy="76.35" r="8" fill="none" stroke="#c3dcee"/>
+<text x="491.5" y="65.35" textAnchor="middle" fontSize="9.5" fill="#5d7488">171</text>
+<text x="491.5" y="284" fontSize="9.5" fill="#5d7488" textAnchor="middle"><tspan x="491.5" dy="13">鸠</tspan><tspan x="491.5" dy="11">老</tspan></text>
+<rect x="511" y="88.5" width="15" height="195.5" rx="2" fill="#2568a8"><title>莽眼 170cm</title></rect>
+<clipPath id="hface-17"><circle cx="518.5" cy="77.5" r="8"/></clipPath><image href="assets/img/35c711f967c0dde0d40adad86416ced7ce6523d5b3324c836d2ee1aff1c6f70d.webp" x="510.5" y="69.5" width="16" height="16" preserveAspectRatio="xMidYMid slice" clip-path="url(#hface-17)"/><circle cx="518.5" cy="77.5" r="8" fill="none" stroke="#c3dcee"/>
+<text x="518.5" y="51.5" textAnchor="middle" fontSize="9.5" fill="#5d7488">170</text>
+<text x="518.5" y="284" fontSize="9.5" fill="#5d7488" textAnchor="middle"><tspan x="518.5" dy="13">莽</tspan><tspan x="518.5" dy="11">眼</tspan></text>
+<rect x="538" y="89.65" width="15" height="194.35" rx="2" fill="#2568a8"><title>甲 169cm</title></rect>
+<clipPath id="hface-18"><circle cx="545.5" cy="78.65" r="8"/></clipPath><image href="assets/img/2b32a938fcd1e01125ed5a4b93fea177eaea546da273ecc0048de042c3109ed5.webp" x="537.5" y="70.65" width="16" height="16" preserveAspectRatio="xMidYMid slice" clip-path="url(#hface-18)"/><circle cx="545.5" cy="78.65" r="8" fill="none" stroke="#c3dcee"/>
+<text x="545.5" y="67.65" textAnchor="middle" fontSize="9.5" fill="#5d7488">169</text>
+<text x="545.5" y="284" fontSize="9.5" fill="#5d7488" textAnchor="middle"><tspan x="545.5" dy="13">甲</tspan></text>
+<rect x="565" y="90.80000000000001" width="15" height="193.2" rx="2" fill="#2568a8"><title>静一 168cm</title></rect>
+<clipPath id="hface-19"><circle cx="572.5" cy="79.80000000000001" r="8"/></clipPath><image href="assets/img/d95a6ad3b38e502ce3bda01df43a34a0ee36b115a116dc6f3bf75612e6f2db55.webp" x="564.5" y="71.80000000000001" width="16" height="16" preserveAspectRatio="xMidYMid slice" clip-path="url(#hface-19)"/><circle cx="572.5" cy="79.80000000000001" r="8" fill="none" stroke="#c3dcee"/>
+<text x="572.5" y="53.80000000000001" textAnchor="middle" fontSize="9.5" fill="#5d7488">168</text>
+<text x="572.5" y="284" fontSize="9.5" fill="#5d7488" textAnchor="middle"><tspan x="572.5" dy="13">静</tspan><tspan x="572.5" dy="11">一</tspan></text>
+<rect x="592" y="91.95000000000002" width="15" height="192.04999999999998" rx="2" fill="#2568a8"><title>西地 167cm</title></rect>
+<clipPath id="hface-20"><circle cx="599.5" cy="80.95000000000002" r="8"/></clipPath><image href="assets/img/f0c86cfa9651c2ec8501f5e01e8e04e396fc053794f3290f8abb40f9bfe380ac.webp" x="591.5" y="72.95000000000002" width="16" height="16" preserveAspectRatio="xMidYMid slice" clip-path="url(#hface-20)"/><circle cx="599.5" cy="80.95000000000002" r="8" fill="none" stroke="#c3dcee"/>
+<text x="599.5" y="69.95000000000002" textAnchor="middle" fontSize="9.5" fill="#5d7488">167</text>
+<text x="599.5" y="284" fontSize="9.5" fill="#5d7488" textAnchor="middle"><tspan x="599.5" dy="13">西</tspan><tspan x="599.5" dy="11">地</tspan></text>
+<rect x="619" y="91.95000000000002" width="15" height="192.04999999999998" rx="2" fill="#2568a8"><title>洛竹 167cm</title></rect>
+<clipPath id="hface-21"><circle cx="626.5" cy="80.95000000000002" r="8"/></clipPath><image href="assets/faces/face-luozhu-owner.jpg" x="618.5" y="72.95000000000002" width="16" height="16" preserveAspectRatio="xMidYMid slice" clip-path="url(#hface-21)"/><circle cx="626.5" cy="80.95000000000002" r="8" fill="none" stroke="#c3dcee"/>
+<text x="626.5" y="54.95000000000002" textAnchor="middle" fontSize="9.5" fill="#5d7488">167</text>
+<text x="626.5" y="284" fontSize="9.5" fill="#5d7488" textAnchor="middle"><tspan x="626.5" dy="13">洛</tspan><tspan x="626.5" dy="11">竹</tspan></text>
+<rect x="646" y="94.25" width="15" height="189.75" rx="2" fill="#2568a8"><title>鹿野 165cm</title></rect>
+<clipPath id="hface-22"><circle cx="653.5" cy="83.25" r="8"/></clipPath><image href="assets/img/10808ad2b907793a6ec2bb2e7992ff69b9a1978bd4454b1dcdb0ef1392236645.webp" x="645.5" y="75.25" width="16" height="16" preserveAspectRatio="xMidYMid slice" clip-path="url(#hface-22)"/><circle cx="653.5" cy="83.25" r="8" fill="none" stroke="#c3dcee"/>
+<text x="653.5" y="72.25" textAnchor="middle" fontSize="9.5" fill="#5d7488">165</text>
+<text x="653.5" y="284" fontSize="9.5" fill="#5d7488" textAnchor="middle"><tspan x="653.5" dy="13">鹿</tspan><tspan x="653.5" dy="11">野</tspan></text>
+<rect x="673" y="94.25" width="15" height="189.75" rx="2" fill="#2568a8"><title>大爽 165cm</title></rect>
+<clipPath id="hface-23"><circle cx="680.5" cy="83.25" r="8"/></clipPath><image href="assets/img/a0e98400ed89ac8f1a31c5128d15af6331a061039771e7edda764bdf4f34e183.webp" x="672.5" y="75.25" width="16" height="16" preserveAspectRatio="xMidYMid slice" clip-path="url(#hface-23)"/><circle cx="680.5" cy="83.25" r="8" fill="none" stroke="#c3dcee"/>
+<text x="680.5" y="57.25" textAnchor="middle" fontSize="9.5" fill="#5d7488">165</text>
+<text x="680.5" y="284" fontSize="9.5" fill="#5d7488" textAnchor="middle"><tspan x="680.5" dy="13">大</tspan><tspan x="680.5" dy="11">爽</tspan></text>
+<rect x="700" y="97.69999999999999" width="15" height="186.3" rx="2" fill="#2568a8"><title>羽夕 162cm</title></rect>
+<clipPath id="hface-24"><circle cx="707.5" cy="86.69999999999999" r="8"/></clipPath><image href="assets/img/17124d317beb2ab45a0dd6cd94b782f83223acba1ea85f2a5ebf5c0cd6a309d1.webp" x="699.5" y="78.69999999999999" width="16" height="16" preserveAspectRatio="xMidYMid slice" clip-path="url(#hface-24)"/><circle cx="707.5" cy="86.69999999999999" r="8" fill="none" stroke="#c3dcee"/>
+<text x="707.5" y="75.69999999999999" textAnchor="middle" fontSize="9.5" fill="#5d7488">162</text>
+<text x="707.5" y="284" fontSize="9.5" fill="#5d7488" textAnchor="middle"><tspan x="707.5" dy="13">羽</tspan><tspan x="707.5" dy="11">夕</tspan></text>
+<rect x="727" y="97.69999999999999" width="15" height="186.3" rx="2" fill="#2568a8"><title>天虎 162cm</title></rect>
+<clipPath id="hface-25"><circle cx="734.5" cy="86.69999999999999" r="8"/></clipPath><image href="assets/img/57149668c104af7b24ebb6866a6568f1484ad55194352d5a8ef6978735f19ca2.webp" x="726.5" y="78.69999999999999" width="16" height="16" preserveAspectRatio="xMidYMid slice" clip-path="url(#hface-25)"/><circle cx="734.5" cy="86.69999999999999" r="8" fill="none" stroke="#c3dcee"/>
+<text x="734.5" y="60.69999999999999" textAnchor="middle" fontSize="9.5" fill="#5d7488">162</text>
+<text x="734.5" y="284" fontSize="9.5" fill="#5d7488" textAnchor="middle"><tspan x="734.5" dy="13">天</tspan><tspan x="734.5" dy="11">虎</tspan></text>
+<rect x="754" y="97.69999999999999" width="15" height="186.3" rx="2" fill="#2568a8"><title>白游 162cm</title></rect>
+<clipPath id="hface-26"><circle cx="761.5" cy="86.69999999999999" r="8"/></clipPath><image href="assets/img/0dd8d5f1153e12868ddbb4ed05d2ae127cf8ddb3cc1aec715817d95250d6b453.webp" x="753.5" y="78.69999999999999" width="16" height="16" preserveAspectRatio="xMidYMid slice" clip-path="url(#hface-26)"/><circle cx="761.5" cy="86.69999999999999" r="8" fill="none" stroke="#c3dcee"/>
+<text x="761.5" y="75.69999999999999" textAnchor="middle" fontSize="9.5" fill="#5d7488">162</text>
+<text x="761.5" y="284" fontSize="9.5" fill="#5d7488" textAnchor="middle"><tspan x="761.5" dy="13">白</tspan><tspan x="761.5" dy="11">游</tspan></text>
+<rect x="781" y="100" width="15" height="184" rx="2" fill="#2568a8"><title>鹤天 160cm</title></rect>
+<clipPath id="hface-27"><circle cx="788.5" cy="89" r="8"/></clipPath><image href="assets/img/eae08e2c480684ba1c6b5259df93740adff3ee4a516249fc633132c1a9f05e64.webp" x="780.5" y="81" width="16" height="16" preserveAspectRatio="xMidYMid slice" clip-path="url(#hface-27)"/><circle cx="788.5" cy="89" r="8" fill="none" stroke="#c3dcee"/>
+<text x="788.5" y="63" textAnchor="middle" fontSize="9.5" fill="#5d7488">160</text>
+<text x="788.5" y="284" fontSize="9.5" fill="#5d7488" textAnchor="middle"><tspan x="788.5" dy="13">鹤</tspan><tspan x="788.5" dy="11">天</tspan></text>
+<rect x="808" y="102.29999999999998" width="15" height="181.70000000000002" rx="2" fill="#2568a8"><title>乙 158cm</title></rect>
+<clipPath id="hface-28"><circle cx="815.5" cy="91.29999999999998" r="8"/></clipPath><image href="assets/img/b752734a08af746679942205d981c82a1223efddb4da6e87a3677dd8f22c4e54.webp" x="807.5" y="83.29999999999998" width="16" height="16" preserveAspectRatio="xMidYMid slice" clip-path="url(#hface-28)"/><circle cx="815.5" cy="91.29999999999998" r="8" fill="none" stroke="#c3dcee"/>
+<text x="815.5" y="80.29999999999998" textAnchor="middle" fontSize="9.5" fill="#5d7488">158</text>
+<text x="815.5" y="284" fontSize="9.5" fill="#5d7488" textAnchor="middle"><tspan x="815.5" dy="13">乙</tspan></text>
+<rect x="835" y="104.6" width="15" height="179.4" rx="2" fill="#2568a8"><title>阿赫 156cm</title></rect>
+<clipPath id="hface-29"><circle cx="842.5" cy="93.6" r="8"/></clipPath><image href="assets/img/02d9caee0176cc4e0e87aa8f654dcc909d5d95988813fc4d539351ce27bd14df.webp" x="834.5" y="85.6" width="16" height="16" preserveAspectRatio="xMidYMid slice" clip-path="url(#hface-29)"/><circle cx="842.5" cy="93.6" r="8" fill="none" stroke="#c3dcee"/>
+<text x="842.5" y="67.6" textAnchor="middle" fontSize="9.5" fill="#5d7488">156</text>
+<text x="842.5" y="284" fontSize="9.5" fill="#5d7488" textAnchor="middle"><tspan x="842.5" dy="13">阿</tspan><tspan x="842.5" dy="11">赫</tspan></text>
+<rect x="862" y="108.04999999999998" width="15" height="175.95000000000002" rx="2" fill="#2568a8"><title>画虎（人形態） 153cm</title></rect>
+<clipPath id="hface-30"><circle cx="869.5" cy="97.04999999999998" r="8"/></clipPath><image href="assets/img/4070c056212ae6dc5378aa5fa5ec782ee13ecb9aa2e0462357bb9c2f956e56ba.webp" x="861.5" y="89.04999999999998" width="16" height="16" preserveAspectRatio="xMidYMid slice" clip-path="url(#hface-30)"/><circle cx="869.5" cy="97.04999999999998" r="8" fill="none" stroke="#c3dcee"/>
+<text x="869.5" y="86.04999999999998" textAnchor="middle" fontSize="9.5" fill="#5d7488">153</text>
+<text x="869.5" y="284" fontSize="9.5" fill="#5d7488" textAnchor="middle"><tspan x="869.5" dy="13">画</tspan><tspan x="869.5" dy="11">虎</tspan><tspan x="869.5" dy="11">（</tspan><tspan x="869.5" dy="11">人</tspan><tspan x="869.5" dy="11">形</tspan><tspan x="869.5" dy="11">態</tspan><tspan x="869.5" dy="11">）</tspan></text>
+<rect x="889" y="110.35" width="15" height="173.65" rx="2" fill="#2568a8"><title>闵翔 151cm</title></rect>
+<clipPath id="hface-31"><circle cx="896.5" cy="99.35" r="8"/></clipPath><image href="assets/img/ad7efedbd95808bfee94f1f33821a3a88cb864f04e8778a0508a5b389500600d.webp" x="888.5" y="91.35" width="16" height="16" preserveAspectRatio="xMidYMid slice" clip-path="url(#hface-31)"/><circle cx="896.5" cy="99.35" r="8" fill="none" stroke="#c3dcee"/>
+<text x="896.5" y="73.35" textAnchor="middle" fontSize="9.5" fill="#5d7488">151</text>
+<text x="896.5" y="284" fontSize="9.5" fill="#5d7488" textAnchor="middle"><tspan x="896.5" dy="13">闵</tspan><tspan x="896.5" dy="11">翔</tspan></text>
+<rect x="916" y="113.80000000000001" width="15" height="170.2" rx="2" fill="#2568a8"><title>鳄鱼 148cm</title></rect>
+<clipPath id="hface-32"><circle cx="923.5" cy="102.80000000000001" r="8"/></clipPath><image href="assets/img/36a7c61bf465f14fa8d764a99b24ba8914761b447d12adb485b40caeb986096e.webp" x="915.5" y="94.80000000000001" width="16" height="16" preserveAspectRatio="xMidYMid slice" clip-path="url(#hface-32)"/><circle cx="923.5" cy="102.80000000000001" r="8" fill="none" stroke="#c3dcee"/>
+<text x="923.5" y="91.80000000000001" textAnchor="middle" fontSize="9.5" fill="#5d7488">148</text>
+<text x="923.5" y="284" fontSize="9.5" fill="#5d7488" textAnchor="middle"><tspan x="923.5" dy="13">鳄</tspan><tspan x="923.5" dy="11">鱼</tspan></text>
+<rect x="943" y="116.1" width="15" height="167.9" rx="2" fill="#2568a8"><title>虚淮 146cm</title></rect>
+<clipPath id="hface-33"><circle cx="950.5" cy="105.1" r="8"/></clipPath><image href="assets/img/d71fe20553ff2d39b39f695aaf441800a6fa50ea7e7a15f4cbc8c0e55072af8e.webp" x="942.5" y="97.1" width="16" height="16" preserveAspectRatio="xMidYMid slice" clip-path="url(#hface-33)"/><circle cx="950.5" cy="105.1" r="8" fill="none" stroke="#c3dcee"/>
+<text x="950.5" y="79.1" textAnchor="middle" fontSize="9.5" fill="#5d7488">146</text>
+<text x="950.5" y="284" fontSize="9.5" fill="#5d7488" textAnchor="middle"><tspan x="950.5" dy="13">虚</tspan><tspan x="950.5" dy="11">淮</tspan></text>
+<rect x="970" y="129.89999999999998" width="15" height="154.10000000000002" rx="2" fill="#2568a8"><title>逸风 134cm</title></rect>
+<clipPath id="hface-34"><circle cx="977.5" cy="118.89999999999998" r="8"/></clipPath><image href="assets/faces/face-yifeng-owner.png" x="969.5" y="110.89999999999998" width="16" height="16" preserveAspectRatio="xMidYMid slice" clip-path="url(#hface-34)"/><circle cx="977.5" cy="118.89999999999998" r="8" fill="none" stroke="#c3dcee"/>
+<text x="977.5" y="107.89999999999998" textAnchor="middle" fontSize="9.5" fill="#5d7488">134</text>
+<text x="977.5" y="284" fontSize="9.5" fill="#5d7488" textAnchor="middle"><tspan x="977.5" dy="13">逸</tspan><tspan x="977.5" dy="11">风</tspan></text>
+<rect x="997" y="142.55" width="15" height="141.45" rx="2" fill="#2568a8"><title>哪吒 123cm</title></rect>
+<clipPath id="hface-35"><circle cx="1004.5" cy="131.55" r="8"/></clipPath><image href="assets/img/ffc9cf65a53968c44697801ca7cdf95ecebb266bab58b84eb70b16f14e7dd5e9.webp" x="996.5" y="123.55000000000001" width="16" height="16" preserveAspectRatio="xMidYMid slice" clip-path="url(#hface-35)"/><circle cx="1004.5" cy="131.55" r="8" fill="none" stroke="#c3dcee"/>
+<text x="1004.5" y="105.55000000000001" textAnchor="middle" fontSize="9.5" fill="#5d7488">123</text>
+<text x="1004.5" y="284" fontSize="9.5" fill="#5d7488" textAnchor="middle"><tspan x="1004.5" dy="13">哪</tspan><tspan x="1004.5" dy="11">吒</tspan></text>
+<rect x="1024" y="151.75" width="15" height="132.25" rx="2" fill="#2568a8"><title>雨笛 115cm</title></rect>
+<clipPath id="hface-36"><circle cx="1031.5" cy="140.75" r="8"/></clipPath><image href="assets/img/747bf4e4c42f77c9577481c26bd108d3716a98dd8d450b5387e6c23e93b172d6.webp" x="1023.5" y="132.75" width="16" height="16" preserveAspectRatio="xMidYMid slice" clip-path="url(#hface-36)"/><circle cx="1031.5" cy="140.75" r="8" fill="none" stroke="#c3dcee"/>
+<text x="1031.5" y="129.75" textAnchor="middle" fontSize="9.5" fill="#5d7488">115</text>
+<text x="1031.5" y="284" fontSize="9.5" fill="#5d7488" textAnchor="middle"><tspan x="1031.5" dy="13">雨</tspan><tspan x="1031.5" dy="11">笛</tspan></text>
+<rect x="1051" y="159.8" width="15" height="124.2" rx="2" fill="#2568a8"><title>若水 108cm</title></rect>
+<clipPath id="hface-37"><circle cx="1058.5" cy="148.8" r="8"/></clipPath><image href="assets/faces/material-face-ruoshui.jpg" x="1050.5" y="140.8" width="16" height="16" preserveAspectRatio="xMidYMid slice" clip-path="url(#hface-37)"/><circle cx="1058.5" cy="148.8" r="8" fill="none" stroke="#c3dcee"/>
+<text x="1058.5" y="122.80000000000001" textAnchor="middle" fontSize="9.5" fill="#5d7488">108</text>
+<text x="1058.5" y="284" fontSize="9.5" fill="#5d7488" textAnchor="middle"><tspan x="1058.5" dy="13">若</tspan><tspan x="1058.5" dy="11">水</tspan></text>
+<rect x="1078" y="170.15" width="15" height="113.85" rx="2" fill="#2568a8"><title>天介 99cm</title></rect>
+<clipPath id="hface-38"><circle cx="1085.5" cy="159.15" r="8"/></clipPath><image href="assets/img/410006c23d17237885e7f74c876b538dba23f7a63b4e50c6a31e5105b09dfe8c.webp" x="1077.5" y="151.15" width="16" height="16" preserveAspectRatio="xMidYMid slice" clip-path="url(#hface-38)"/><circle cx="1085.5" cy="159.15" r="8" fill="none" stroke="#c3dcee"/>
+<text x="1085.5" y="148.15" textAnchor="middle" fontSize="9.5" fill="#5d7488">99</text>
+<text x="1085.5" y="284" fontSize="9.5" fill="#5d7488" textAnchor="middle"><tspan x="1085.5" dy="13">天</tspan><tspan x="1085.5" dy="11">介</tspan></text>
+<rect x="1105" y="182.8" width="15" height="101.2" rx="2" fill="#2568a8"><title>画虎（虎形態） 88cm</title></rect>
+<clipPath id="hface-39"><circle cx="1112.5" cy="171.8" r="8"/></clipPath><image href="assets/img/5b3a00e19e608eec5187ded645dab0a9788e74fd476d0164b7eb0f52efa064bc.webp" x="1104.5" y="163.8" width="16" height="16" preserveAspectRatio="xMidYMid slice" clip-path="url(#hface-39)"/><circle cx="1112.5" cy="171.8" r="8" fill="none" stroke="#c3dcee"/>
+<text x="1112.5" y="145.8" textAnchor="middle" fontSize="9.5" fill="#5d7488">88</text>
+<text x="1112.5" y="284" fontSize="9.5" fill="#5d7488" textAnchor="middle"><tspan x="1112.5" dy="13">画</tspan><tspan x="1112.5" dy="11">虎</tspan><tspan x="1112.5" dy="11">（</tspan><tspan x="1112.5" dy="11">虎</tspan><tspan x="1112.5" dy="11">形</tspan><tspan x="1112.5" dy="11">態</tspan><tspan x="1112.5" dy="11">）</tspan></text>
+<rect x="1132" y="185.10000000000002" width="15" height="98.89999999999999" rx="2" fill="#2568a8"><title>小黑 86cm</title></rect>
+<clipPath id="hface-40"><circle cx="1139.5" cy="174.10000000000002" r="8"/></clipPath><image href="assets/faces/face-xiaohei-owner.jpg" x="1131.5" y="166.10000000000002" width="16" height="16" preserveAspectRatio="xMidYMid slice" clip-path="url(#hface-40)"/><circle cx="1139.5" cy="174.10000000000002" r="8" fill="none" stroke="#c3dcee"/>
+<text x="1139.5" y="163.10000000000002" textAnchor="middle" fontSize="9.5" fill="#5d7488">86</text>
+<text x="1139.5" y="284" fontSize="9.5" fill="#5d7488" textAnchor="middle"><tspan x="1139.5" dy="13">小</tspan><tspan x="1139.5" dy="11">黑</tspan></text>
+<rect x="1159" y="196.6" width="15" height="87.4" rx="2" fill="#2568a8"><title>花轮 76cm</title></rect>
+<clipPath id="hface-41"><circle cx="1166.5" cy="185.6" r="8"/></clipPath><image href="assets/img/c9adb66b21f7dcb5fdb737c6e5d358c63c000ff11969cf6d240a7410729bd88e.webp" x="1158.5" y="177.6" width="16" height="16" preserveAspectRatio="xMidYMid slice" clip-path="url(#hface-41)"/><circle cx="1166.5" cy="185.6" r="8" fill="none" stroke="#c3dcee"/>
+<text x="1166.5" y="159.6" textAnchor="middle" fontSize="9.5" fill="#5d7488">76</text>
+<text x="1166.5" y="284" fontSize="9.5" fill="#5d7488" textAnchor="middle"><tspan x="1166.5" dy="13">花</tspan><tspan x="1166.5" dy="11">轮</tspan></text>
+<rect x="1186" y="203.5" width="15" height="80.5" rx="2" fill="#2568a8"><title>毛毛 70cm</title></rect>
+<clipPath id="hface-42"><circle cx="1193.5" cy="192.5" r="8"/></clipPath><image href="assets/img/1be18f67d4e7a407b732826be84293450b418fa64bd0857d59c13bef62443def.webp" x="1185.5" y="184.5" width="16" height="16" preserveAspectRatio="xMidYMid slice" clip-path="url(#hface-42)"/><circle cx="1193.5" cy="192.5" r="8" fill="none" stroke="#c3dcee"/>
+<text x="1193.5" y="181.5" textAnchor="middle" fontSize="9.5" fill="#5d7488">70</text>
+<text x="1193.5" y="284" fontSize="9.5" fill="#5d7488" textAnchor="middle"><tspan x="1193.5" dy="13">毛</tspan><tspan x="1193.5" dy="11">毛</tspan></text>
+<rect x="1213" y="257.55" width="15" height="26.450000000000003" rx="2" fill="#2568a8"><title>画虎 23cm</title></rect>
+<clipPath id="hface-43"><circle cx="1220.5" cy="246.55" r="8"/></clipPath><image href="assets/img/07ebb94159450dcaa1c722758e66530cbcbaca046bed85dc32b53118f6a9fb41.webp" x="1212.5" y="238.55" width="16" height="16" preserveAspectRatio="xMidYMid slice" clip-path="url(#hface-43)"/><circle cx="1220.5" cy="246.55" r="8" fill="none" stroke="#c3dcee"/>
+<text x="1220.5" y="220.55" textAnchor="middle" fontSize="9.5" fill="#5d7488">23</text>
+<text x="1220.5" y="284" fontSize="9.5" fill="#5d7488" textAnchor="middle"><tspan x="1220.5" dy="13">画</tspan><tspan x="1220.5" dy="11">虎</tspan></text>
+<rect x="1240" y="257.55" width="15" height="26.450000000000003" rx="2" fill="#2568a8"><title>小黑（原形（黒猫）） 23cm</title></rect>
+<clipPath id="hface-44"><circle cx="1247.5" cy="246.55" r="8"/></clipPath><image href="assets/img/0c7134514323da85981207c60bda00ba735dcdea93d1f18f31aa5dcd08c1ef5f.webp" x="1239.5" y="238.55" width="16" height="16" preserveAspectRatio="xMidYMid slice" clip-path="url(#hface-44)"/><circle cx="1247.5" cy="246.55" r="8" fill="none" stroke="#c3dcee"/>
+<text x="1247.5" y="235.55" textAnchor="middle" fontSize="9.5" fill="#5d7488">23</text>
+<text x="1247.5" y="284" fontSize="9.5" fill="#5d7488" textAnchor="middle"><tspan x="1247.5" dy="13">小</tspan><tspan x="1247.5" dy="11">黑</tspan><tspan x="1247.5" dy="11">（</tspan><tspan x="1247.5" dy="11">原</tspan><tspan x="1247.5" dy="11">形</tspan><tspan x="1247.5" dy="11">（</tspan><tspan x="1247.5" dy="11">黒</tspan><tspan x="1247.5" dy="11">猫</tspan><tspan x="1247.5" dy="11">）</tspan><tspan x="1247.5" dy="11">）</tspan></text>
 </svg>

@@ -1749,7 +1749,11 @@ table.season-tbl tbody th { font-weight: 600; color: var(--text); }
 .lv-table tr:last-child { border-bottom: 0; }
 @media (min-width: 640px) { .lv-table th { width: 10.5rem; } }
 .disc-frame { border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); overflow: hidden; }
-.disc-block { padding: 10px 12px; border-top: 1px solid var(--border); }
+.disc-jacket { width: 64px; height: 80px; object-fit: cover; border-radius: 6px; border: 1px solid var(--border); display: block; }
+.disc-jacket-sm { width: 56px; height: 72px; object-fit: cover; border-radius: 6px; border: 1px solid var(--border); flex: none; }
+.disc-jacket-glyph { display: flex; align-items: center; justify-content: center; background: var(--surface-alt); color: var(--dim); font-size: 20px; }
+.disc-block { display: flex; gap: 12px; padding: 10px 12px; border-top: 1px solid var(--border); }
+.disc-block-main { min-width: 0; }
 .disc-block:first-child { border-top: 0; }
 .disc-ed { font-size: 14px; font-weight: 500; margin: 0; }
 .disc-dl { display: grid; grid-template-columns: auto 1fr; gap: 2px 16px; margin: 6px 0 0; font-size: 14px; }
@@ -2056,6 +2060,7 @@ table.event-table tbody tr:last-child { border-bottom: 0; }
 }
 .event-country { font-size: 12px; }
 .event-period, .event-detail { font-size: 12px; line-height: 1.667; color: var(--dim); }
+.event-period { white-space: nowrap; }
 .event-title {
   display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
   font-size: 14px; font-weight: 600; line-height: 1.375; color: var(--text);
